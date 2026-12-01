@@ -35,8 +35,21 @@ if(raster_data_list == '16pc'){
 
         # Neg-max-stage rasters -- not computed yet
         # Min stage rasters -- not computed yet
-        # Max-flux rasters -- not computed yet
-        # Max-speed rasters -- not computed yet
+
+        # Max-flux rasters
+        max_flux = list(
+            rasters = Sys.glob('coralbay2onslow_highres_domains_max_flux_percentile_0.16_exrate_0.0004_hazard/*.tif'),
+            NA_below = 0.0015, # Compare to root-finding tolerance of 1e-03
+            output_dir = './coralbay2onslow_max_flux_1in2500_16pc',
+            output_vrt =   'coralbay2onslow_max_flux_1in2500_16pc.vrt'),
+
+        # Max-speed rasters
+        max_speed = list(
+            rasters = Sys.glob('coralbay2onslow_highres_domains_max_speed_percentile_0.16_exrate_0.0004_hazard/*.tif'),
+            NA_below = 0.0015, # Compare to root-finding tolerance of 1e-03
+            output_dir = './coralbay2onslow_max_speed_1in2500_16pc',
+            output_vrt =   'coralbay2onslow_max_speed_1in2500_16pc.vrt')
+
 
     )
 
