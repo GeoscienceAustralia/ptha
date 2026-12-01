@@ -78,7 +78,7 @@ Rscript compute_scenario_statistics_in_zone.R 'Pilbara Coast West'
 ```
 
 ## Step 2
-The script [map_threat_levels_in_zone.R](map_threat_levels_in_zone.R) can make (temporary) rasters for each threat category. These rasters give the maximum water-level over all scenarios in that threat level category, without any consideration of exceedance-rates from the PTHA. They represent an intermediate step in the calculations. Run with, e.g.:
+The script [map_threat_levels_in_zone.R](map_threat_levels_in_zone.R) can make (temporary) rasters for each threat category. These rasters give the maximum water-level, maximum speed, maximum flux, and minimum arriva time over all scenarios in that threat level category, without any consideration of exceedance-rates from the PTHA. They represent an intermediate step in the calculations, especially for land-warnings because there is no limitation by the 1/2500 84% flow variable. Run with, e.g.:
 ```r
 Rscript map_threat_levels_in_zone.R 'Gascoyne Coast'
 Rscript map_threat_levels_in_zone.R 'Ningaloo Coast'
