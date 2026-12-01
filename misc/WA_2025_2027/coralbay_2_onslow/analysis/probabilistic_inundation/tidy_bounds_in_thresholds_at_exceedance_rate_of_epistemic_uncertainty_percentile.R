@@ -29,7 +29,7 @@ if(raster_data_list == '16pc'){
         # Max-stage rasters -- no need to limit because rasters only pickup values where depth is above 1 mm regardless
         max_stage = list(
             rasters = Sys.glob('coralbay2onslow_highres_domains_max_stage_percentile_0.16_exrate_0.0004_hazard/*.tif'),
-            NA_below = 0.0, # We don't need to limit this, but it's handy to take advantage of the file renaming.
+            NA_below = -999.0, # We don't need to limit this, but it's handy to take advantage of the file renaming.
             output_dir = './coralbay2onslow_max_stage_1in2500_16pc',
             output_vrt =   'coralbay2onslow_max_stage_1in2500_16pc.vrt'),
 
@@ -58,7 +58,7 @@ if(raster_data_list == '16pc'){
         # Max-stage rasters -- no need to limit because rasters only pickup values where depth is above 1 mm regardless
         max_stage = list(
             rasters = Sys.glob('coralbay2onslow_highres_domains_max_stage_percentile_0.84_exrate_0.0004_hazard/*.tif'),
-            NA_below = 0.0, # We don't need to limit this, but it's handy to take advantage of the file renaming.
+            NA_below = -999.0, # We don't need to limit this, but it's handy to take advantage of the file renaming.
             output_dir = './coralbay2onslow_max_stage_1in2500_84pc',
             output_vrt =   'coralbay2onslow_max_stage_1in2500_84pc.vrt'),
 
