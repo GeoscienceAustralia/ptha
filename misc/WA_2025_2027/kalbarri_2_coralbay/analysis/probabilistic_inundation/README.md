@@ -70,4 +70,22 @@ Rscript make_threshold_epistemic_uncertainty_jobs.R
 # When the jobs are finished, go into the created folders and make vrt files.
 ```
 
+2. Tidy small values in the resulting files
 
+The above computations involve numerically searching for the threshold matching a given
+exceedance rate and percentile. This search has a tolerance (often 0.001).
+In areas beyond the 1/2500 84% inundation zone, this can cause very small
+non-zero flux/speed values to occur because, even if the correct solution is
+zero, the search can stop at (e.g.) 0.0005 and be within tolerance. 
+
+The issue does not arise in an important way for depth and max-stage, because in any
+case our rasterisation procedure only includes them when the depth exceeds 1mm. But it
+can matter for max-flux and max-speed.
+
+Therefore we have another script which truncates very small values to zero,
+producing new files with different names. 
+```
+# First edit the input variables to point to the correct filenames etc.
+Rscript tidy_bounds_in_thresholds_at_exceedance_rate_of_epistemic_uncertainty_percentile.R '84pc'
+Rscript tidy_bounds_in_thresholds_at_exceedance_rate_of_epistemic_uncertainty_percentile.R '16pc'
+```
