@@ -81,3 +81,9 @@ You could make new qsub scripts for the cases that didn't complete by suitably m
 Alternatively, consider manually editing the failed qsub scripts (e.g. to increase the time)
 
 5. When the jobs are finished, go into the created folders and make vrt files.
+
+6. Tidy the lower bounds of key variables - modify script as needed. 
+```{bash}
+Rscript tidy_bounds_in_thresholds_at_exceedance_rate_of_epistemic_uncertainty_percentile.R '84pc'
+Rscript tidy_bounds_in_thresholds_at_exceedance_rate_of_epistemic_uncertainty_percentile.R '16pc'
+```
