@@ -7,6 +7,8 @@ input_par = commandArgs(trailingOnly=TRUE)[1]
 if(input_par == "") input_par = '1in2500_84pc'
 
 if(input_par == "1in2500_84pc"){
+    # Flood hazard categories associated with 1/2500 84% tsunami intensity
+    #
     # Find depth/speed/flux files. They must have the same length and be ordered in the same way.
     depth_files = Sys.glob("kalbarri2coralbay_max_depth_1in2500_84pc/*.tif")
     speed_files = paste0("kalbarri2coralbay_max_speed_1in2500_84pc/", gsub("depth", "max_speed", basename(depth_files)))
@@ -17,14 +19,23 @@ if(input_par == "1in2500_84pc"){
     elevation_ahd_files = paste0('../jatwc_to_inundation/elevation_in_model_no_tidal_adjustment/elevation0_domain_', domain_index, '.tif')
 
     output_dir = 'kalbarri2coralbay_flood_hazard_categories_1in2500_84pc'
+
+
+}else if(input_par == 'geraldton_marine_warning'){
+    # Flood hazard categories associated with a marine warning in the Geraldton Coast zone
+    #
+    # In this case we should create the depth files if they don't exist, using the stage and elevation files.
+
 }else{
     stop(paste0('unknown input_par: ', input_par))
 }
 
 # Mask results at all elevation values below this AHD value. The idea is to
-# concentrate the results in regions that are usually on land, loosely speaking,
-# because the flood hazard categories are not designed to apply in regions that are
-# usually deep. 
+# concentrate the results in regions that are usually on land (but loosely
+# speaking) because the flood hazard categories are not designed to apply in
+# regions that are usually deep. We could be stricter about this (e.g.
+# excluding sites below HAT), but that could be misleading for other reasons
+# (e.g. unintentionally exclude many beaches).
 MASK_ELEVATIONS_BELOW_AHD = 0.0
 
 # Sanity checks
