@@ -25,3 +25,8 @@ Rscript compute_flood_hazard_categories "Gascoyne-Coast_marine_warning"
 Rscript compute_flood_hazard_categories "Ningaloo-Coast_marine_warning"
 
 ```
+
+To make a PNG plot showing the categories, you can do (e.g.)
+```
+Rscript -e "source('flood_hazard_categories_FB03.R'); make_flood_hazard_categories_png_plot()"
+```
