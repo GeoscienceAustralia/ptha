@@ -12,7 +12,7 @@ source('flood_hazard_categories_FB03.R')
 input_par = commandArgs(trailingOnly=TRUE)[1]
 
 # Consistent structure for output directory
-output_dir = ('kalbarri2coralbay_flood_hazard_categories_', input_par)
+output_dir = paste0('kalbarri2coralbay_flood_hazard_categories_', input_par)
 
 if(input_par == "1in2500_84pc"){
     # Flood hazard categories associated with 1/2500 84% tsunami intensity
