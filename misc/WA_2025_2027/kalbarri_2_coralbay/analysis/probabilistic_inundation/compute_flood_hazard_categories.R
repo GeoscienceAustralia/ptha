@@ -1,5 +1,12 @@
 #
-# Quick calculation of flood hazard categories
+# Quick calculation of flood hazard categories, e.g.
+#   # For 1/2500 84%
+#   Rscript compute_flood_hazard_categories "1in2500_84pc"
+#   # For marine warnings 
+#   Rscript compute_flood_hazard_categories "Geraldton-Coast_marine_warning"
+#   Rscript compute_flood_hazard_categories "Gascoyne-Coast_marine_warning"
+#   Rscript compute_flood_hazard_categories "Ningaloo-Coast_marine_warning"
+#
 #
 source('flood_hazard_categories_FB03.R')
 input_par = commandArgs(trailingOnly=TRUE)[1]
