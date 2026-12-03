@@ -4,11 +4,12 @@
 source('flood_hazard_categories_FB03.R')
 input_par = commandArgs(trailingOnly=TRUE)[1]
 
-if(input_par == "") input_par = '1in2500_84pc'
+# Consistent structure for output directory
+output_dir = ('kalbarri2coralbay_flood_hazard_categories_', input_par)
 
 if(input_par == "1in2500_84pc"){
     # Flood hazard categories associated with 1/2500 84% tsunami intensity
-    #
+
     # Find depth/speed/flux files. They must have the same length and be ordered in the same way.
     depth_files = Sys.glob("kalbarri2coralbay_max_depth_1in2500_84pc/*.tif")
     speed_files = paste0("kalbarri2coralbay_max_speed_1in2500_84pc/", gsub("depth", "max_speed", basename(depth_files)))
@@ -18,17 +19,31 @@ if(input_par == "1in2500_84pc"){
     domain_index = gsub('.tif', '', unlist(lapply(strsplit(basename(depth_files), '_domain_index_'), function(x) x[2])), fixed=TRUE)
     elevation_ahd_files = paste0('../jatwc_to_inundation/elevation_in_model_no_tidal_adjustment/elevation0_domain_', domain_index, '.tif')
 
-    output_dir = 'kalbarri2coralbay_flood_hazard_categories_1in2500_84pc'
+}else if(endsWith(input_par, '_marine_warning')){
+    # Flood hazard categories associated with a marine warning. The start of
+    # input_par must then be the ATWS coastal zone as used in directories in
+    # ../jatwc_to_inundation/Inundation_zones/, e.g.
+    #     input_par = 'Geraldton-Coast_marine_warning' 
+    #     input_par = 'Gascoyne-Coast_marine_warning' 
+    #     input_par = 'Ningaloo-Coast_marine_warning' 
 
+    atws_coastal_zone = gsub('_marine_warning', '', input_par, fixed=TRUE)
 
-}else if(input_par == 'geraldton_marine_warning'){
-    # Flood hazard categories associated with a marine warning in the Geraldton Coast zone
-    #
-    # In this case we should create the depth files if they don't exist, using the stage and elevation files.
+    # Find depth/speed/flux files. They must have the same length and be ordered in the same way.
+    depth_files = paste0('../jatwc_to_inundation/Inundation_zones/', atws_coastal_zone, '/marine_warning_max_depth*.tif')
+    vd_files    = gsub('depth',  'flux', depth_files)
+    speed_files = gsub('depth', 'speed', depth_files)
+
+    if(length(depth_files) == 0) stop(paste0('Could not find depth files associated with ', input_par))
+
+    # Get the elevation files matching the above - MUST BE IN AHD
+    domain_index = gsub('.tif', '', unlist(lapply(strsplit(basename(depth_files), '_domain_'), function(x) x[2])), fixed=TRUE)
+    elevation_ahd_files = paste0('../jatwc_to_inundation/elevation_in_model_no_tidal_adjustment/elevation0_domain_', domain_index, '.tif')
 
 }else{
     stop(paste0('unknown input_par: ', input_par))
 }
+
 
 # Mask results at all elevation values below this AHD value. The idea is to
 # concentrate the results in regions that are usually on land (but loosely

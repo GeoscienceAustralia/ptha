@@ -2,7 +2,9 @@
 # Compute the maximum modelled depth over all of the 'marine-warning' scenarios
 # combined.
 #
-# This can only be run AFTER the "map_threat_levels_in_zone.R" script has been run
+# This can only be run AFTER the "map_threat_levels_in_zone.R" script has been run, e.g.
+#
+#     Rscript compute_max_depths_for_marine_warning_scenarios.R "Geraldton Coast"
 #
 
 #library(stars)
@@ -27,24 +29,19 @@ all_elevation_tifs = paste0(asfm$all_elevation_tifs_dir, '/',
     gsub('marine_warning_max_stage_', 'elevation0_', basename(all_marine_warning_tifs)))
 stopifnot(all(file.exists(all_elevation_tifs)))
 
-# Write tifs here
-output_dir = paste0(dirname(all_marine_warning_tifs[1]), '/', ATWS_Zone_name_nospace, 
-    '_marine_warning_depth_maxima')
-dir.create(output_dir, recursive=TRUE, showWarnings=FALSE)
+# Write tifs in the same location that holds the other marine warning variables
+output_dir = dirname(all_marine_warning_tifs[1])
 
 # Compute the max-depth
 process_file_i<-function(i){
 
-    #max_stage_union = read_stars(all_marine_warning_tifs[i])
     max_stage_union = rast(all_marine_warning_tifs[i])
-    #elevation = read_stars(all_elevation_tifs[i])
     elevation = rast(all_elevation_tifs[i])
 
     max_depth_union = max_stage_union - elevation
 
-    output_filename = paste0(output_dir, '/', gsub('elevation0', 'marine_warning_depth_maxima', basename(all_elevation_tifs[i])))
+    output_filename = paste0(output_dir, '/', gsub('elevation0', 'marine_warning_max_depth', basename(all_elevation_tifs[i])))
 
-    #write_stars(max_depth_union, output_filename, options=c('COMPRESS=DEFLATE'), NA_value=-3.39999999999999996e+38)
     writeRaster(max_depth_union, output_filename, gdal=c('COMPRESS=DEFLATE'), NAflag=-3.39999999999999996e+38, overwrite=TRUE)
 
     return(TRUE)
