@@ -91,21 +91,3 @@ Rscript tidy_bounds_in_thresholds_at_exceedance_rate_of_epistemic_uncertainty_pe
 ```
 
 
-## Flood hazard categories (1/2500 84%, or for marine warnings)
-
-1. Modify the script `compute_flood_hazard_categories.R` to point to the correct files. 
-
-```
-# Compute flood hazard categories for 1/2500 84%
-Rscript compute_flood_hazard_categories "1in2500_84pc"
-
-# You can also compute flood hazard categories for marine warnings. BUT then
-# you need to ensure that the calculations in `../jatwc_to_inundation/` have
-# already been completed, INCLUDING the calculation of marine warning max
-# depths.
-
-Rscript compute_flood_hazard_categories "Geraldton-Coast_marine_warning"
-Rscript compute_flood_hazard_categories "Gascoyne-Coast_marine_warning"
-Rscript compute_flood_hazard_categories "Ningaloo-Coast_marine_warning"
-
-```

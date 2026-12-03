@@ -1,8 +1,12 @@
 #
-# Quick calculation of flood hazard categories, e.g.
+# Calculation of flood hazard categories, e.g.
+#   #
 #   # For 1/2500 84%
+#   #
 #   Rscript compute_flood_hazard_categories "1in2500_84pc"
+#   #
 #   # For marine warnings 
+#   #
 #   Rscript compute_flood_hazard_categories "Geraldton-Coast_marine_warning"
 #   Rscript compute_flood_hazard_categories "Gascoyne-Coast_marine_warning"
 #   Rscript compute_flood_hazard_categories "Ningaloo-Coast_marine_warning"
@@ -18,17 +22,19 @@ if(input_par == "1in2500_84pc"){
     # Flood hazard categories associated with 1/2500 84% tsunami intensity
 
     # Find depth/speed/flux files. They must have the same length and be ordered in the same way.
-    depth_files = Sys.glob("kalbarri2coralbay_max_depth_1in2500_84pc/*.tif")
-    speed_files = paste0("kalbarri2coralbay_max_speed_1in2500_84pc/", gsub("depth", "max_speed", basename(depth_files)))
-    vd_files = paste0("kalbarri2coralbay_max_flux_1in2500_84pc/", gsub("depth", "max_flux", basename(depth_files)))
+    depth_files = Sys.glob("../probabilistic_inundation/kalbarri2coralbay_max_depth_1in2500_84pc/*.tif")
+    speed_files = paste0("../probabilistic_inundation/kalbarri2coralbay_max_speed_1in2500_84pc/", gsub("depth", "max_speed", basename(depth_files)))
+    vd_files = paste0("../probabilistic_inundation/kalbarri2coralbay_max_flux_1in2500_84pc/", gsub("depth", "max_flux", basename(depth_files)))
 
     # Get the elevation files matching the above - MUST BE IN AHD
     domain_index = gsub('.tif', '', unlist(lapply(strsplit(basename(depth_files), '_domain_index_'), function(x) x[2])), fixed=TRUE)
     elevation_ahd_files = paste0('../jatwc_to_inundation/elevation_in_model_no_tidal_adjustment/elevation0_domain_', domain_index, '.tif')
 
 }else if(endsWith(input_par, '_marine_warning')){
-    # Flood hazard categories associated with a marine warning. The start of
-    # input_par must then be the ATWS coastal zone as used in directories in
+    # Flood hazard categories associated with a marine warning. 
+    #
+    # The start of input_par must then be the ATWS coastal zone as used in
+    # directories in
     # ../jatwc_to_inundation/Inundation_zones/, e.g.
     #     input_par = 'Geraldton-Coast_marine_warning' 
     #     input_par = 'Gascoyne-Coast_marine_warning' 
@@ -50,7 +56,6 @@ if(input_par == "1in2500_84pc"){
 }else{
     stop(paste0('unknown input_par: ', input_par))
 }
-
 
 # Mask results at all elevation values below this AHD value. The idea is to
 # concentrate the results in regions that are usually on land (but loosely
