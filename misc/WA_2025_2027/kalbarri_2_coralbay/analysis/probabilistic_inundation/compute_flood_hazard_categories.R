@@ -37,7 +37,7 @@ if(input_par == "1in2500_84pc"){
     atws_coastal_zone = gsub('_marine_warning', '', input_par, fixed=TRUE)
 
     # Find depth/speed/flux files. They must have the same length and be ordered in the same way.
-    depth_files = paste0('../jatwc_to_inundation/Inundation_zones/', atws_coastal_zone, '/marine_warning_max_depth*.tif')
+    depth_files = Sys.glob(paste0('../jatwc_to_inundation/Inundation_zones/', atws_coastal_zone, '/marine_warning_max_depth*.tif'))
     vd_files    = gsub('depth',  'flux', depth_files)
     speed_files = gsub('depth', 'speed', depth_files)
 
