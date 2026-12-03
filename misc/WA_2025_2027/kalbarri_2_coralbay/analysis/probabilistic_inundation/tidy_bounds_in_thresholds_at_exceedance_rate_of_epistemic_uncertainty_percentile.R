@@ -53,12 +53,11 @@ if(raster_data_list == '16pc'){
 
     )
 
-    # Other variables not yet computed
-
 }else if(raster_data_list == '84pc'){
     #
     # INPUTS, 84th percentile case
     #
+
     rasters_to_process = list(
 
         # Max-depth rasters -- no need to limit because rasters only pickup values where depth is above 1 mm regardless
