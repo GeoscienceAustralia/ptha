@@ -67,9 +67,9 @@ model_outputs = list(
             'Ningaloo-Coast'  = '../../kalbarri_2_coralbay/analysis/jatwc_to_inundation/Inundation_zones/Ningaloo-Coast/'
             ),
         marine_warning_flood_hazard_categories = list(
-            'Geraldton-Coast' = '../../kalbarri_2_coralbay/analysis/probabilistic_inundation/kalbarri2coralbay_flood_hazard_categories_Geraldton-Coast_marine_warning/',
-            'Gascoyne-Coast'  = '../../kalbarri_2_coralbay/analysis/probabilistic_inundation/kalbarri2coralbay_flood_hazard_categories_Gascoyne-Coast_marine_warning/',
-            'Ningaloo-Coast'  = '../../kalbarri_2_coralbay/analysis/probabilistic_inundation/kalbarri2coralbay_flood_hazard_categories_Ningaloo-Coast_marine_warning/'
+            'Geraldton-Coast' = '../../kalbarri_2_coralbay/analysis/flood_hazard_categories/kalbarri2coralbay_flood_hazard_categories_Geraldton-Coast_marine_warning/',
+            'Gascoyne-Coast'  = '../../kalbarri_2_coralbay/analysis/flood_hazard_categories/kalbarri2coralbay_flood_hazard_categories_Gascoyne-Coast_marine_warning/',
+            'Ningaloo-Coast'  = '../../kalbarri_2_coralbay/analysis/flood_hazard_categories/kalbarri2coralbay_flood_hazard_categories_Ningaloo-Coast_marine_warning/'
         ),
         min_jatwc_h_statistic_causing_inundation = list(
             'Geraldton-Coast' = '../../kalbarri_2_coralbay/analysis/jatwc_to_inundation/Inundation_zones/Geraldton-Coast/',
@@ -86,7 +86,7 @@ model_outputs = list(
         max_speed_1in2500_16pc = '../../kalbarri_2_coralbay/analysis/probabilistic_inundation/kalbarri2coralbay_max_speed_1in2500_16pc/',
         max_flux_1in2500_84pc =  '../../kalbarri_2_coralbay/analysis/probabilistic_inundation/kalbarri2coralbay_max_flux_1in2500_84pc/',
         max_flux_1in2500_16pc =  '../../kalbarri_2_coralbay/analysis/probabilistic_inundation/kalbarri2coralbay_max_flux_1in2500_16pc/',
-        flood_hazard_categories_1in2500_84pc = '../../kalbarri_2_coralbay/analysis/probabilistic_inundation/kalbarri2coralbay_flood_hazard_categories_1in2500_84pc/',
+        flood_hazard_categories_1in2500_84pc = '../../kalbarri_2_coralbay/analysis/flood_hazard_categories/kalbarri2coralbay_flood_hazard_categories_1in2500_84pc/',
         inundation_rate_logic_tree_mean = '../../kalbarri_2_coralbay/analysis/probabilistic_inundation/ptha18-kalbarri2coralbay-hazard/highres_depth_with_variance/ptha18-kalbarri2coralbay-hazard-depth-LogicTreeMean-sum_of_source_zones/',
         inundation_rate_84pc = '../../kalbarri_2_coralbay/analysis/probabilistic_inundation/ptha18-kalbarri2coralbay-hazard/highres_depth_epistemic_uncertainty/84pc/ptha18-kalbarri2coralbay-hazard-depth_exrate_0.001_0.84_sum_of_source_zones/',
         inundation_rate_16pc = '../../kalbarri_2_coralbay/analysis/probabilistic_inundation/ptha18-kalbarri2coralbay-hazard/highres_depth_epistemic_uncertainty/16pc/ptha18-kalbarri2coralbay-hazard-depth_exrate_0.001_0.16_sum_of_source_zones/'
