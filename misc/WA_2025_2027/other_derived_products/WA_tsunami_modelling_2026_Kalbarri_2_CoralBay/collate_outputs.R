@@ -204,7 +204,7 @@ process_single_model<-function(model_files, model_output_dir, model_name){
         copy_tifs_and_make_vrt(model_files$marine_warning_flood_hazard_categories[[jatwc_zone]],
             paste0(jatwc_zone_output_dir, '/', jatwc_zone, '_marine_warning_flood_hazard_categories'),
             output_vrt_basename=paste0(jatwc_zone, '_marine_warning_flood_hazard_categories.vrt'),
-            tif_name_restriction_grep="marine_warning_max_depth_")
+            tif_name_restriction_grep="marine_warning_hazard_categories_")
 
         # 'marine-warning-max-stage-above-background-sealevel'
         copy_tifs_and_make_vrt(model_files$marine_warning_max_stage_above_background_sealevel[[jatwc_zone]],
