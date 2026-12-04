@@ -22,7 +22,7 @@ Rscript compute_flood_hazard_categories.R "1in2500_84pc"
 # calculation of marine warning max depths.
 Rscript compute_flood_hazard_categories.R "Gascoyne-Coast_marine_warning"
 Rscript compute_flood_hazard_categories.R "Ningaloo-Coast_marine_warning"
-Rscript compute_flood_hazard_categories.R "Pilbara Coast West"
+Rscript compute_flood_hazard_categories.R "Pilbara-Coast-West_marine_warning"
 
 ```
 
