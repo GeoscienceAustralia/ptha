@@ -170,7 +170,7 @@ for(varname in names(rasters_to_process)){
     # Make them all
     parallel_run_output = mcmapply(threshold_and_mask_raster, 
         rasters, mask_rasters, 
-        moreargs=list(output_dir=output_dir, NA_below=NA_below, NA_above=NA_above), 
+        MoreArgs=list(output_dir=output_dir, NA_below=NA_below, NA_above=NA_above), 
         mc.cores=MC_CORES)
 
     # Make a vrt file
