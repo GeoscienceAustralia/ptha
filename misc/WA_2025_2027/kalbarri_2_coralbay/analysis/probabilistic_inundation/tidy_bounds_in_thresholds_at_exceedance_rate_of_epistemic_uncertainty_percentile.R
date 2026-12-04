@@ -19,34 +19,47 @@ if(raster_data_list == '16pc'){
 
     rasters_to_process = list(
 
-        # Max-depth rasters -- no need to limit because rasters only pickup values where depth is above 1 mm regardless
+        #
+        # Max-depth rasters -- no need to limit because rasters only pickup values where depth is above 1 mm regardless.
+        # (which is how the raster creation routines work in ../../swals)
+        #
         max_depth = list(
             rasters = Sys.glob('kalbarri2coralbay_highres_domains_depth_percentile_0.16_exrate_0.0004_hazard/*.tif'),
             NA_below = 0.0, # We don't need to limit this, but it's handy to take advantage of the file renaming.
             output_dir = './kalbarri2coralbay_max_depth_1in2500_16pc',
             output_vrt =   'kalbarri2coralbay_max_depth_1in2500_16pc.vrt'),
 
+        #
         # Max-stage rasters -- no need to limit because rasters only pickup values where depth is above 1 mm regardless
+        # (which is how the raster creation routines work in ../../swals)
+        #
         max_stage = list(
             rasters = Sys.glob('kalbarri2coralbay_highres_domains_max_stage_percentile_0.16_exrate_0.0004_hazard/*.tif'),
             NA_below = -999.0, # We don't need to limit this, but it's handy to take advantage of the file renaming.
             output_dir = './kalbarri2coralbay_max_stage_1in2500_16pc',
             output_vrt =   'kalbarri2coralbay_max_stage_1in2500_16pc.vrt'),
 
-        # Neg-max-stage rasters -- not computed yet
-        # Min stage rasters -- not computed yet
-
+        #
         # Max-flux rasters
+        #
+        rasters_flux16 = Sys.glob('kalbarri2coralbay_highres_domains_max_flux_percentile_0.16_exrate_0.0004_hazard/*.tif')
+        # Mask results wherever this raster is NA -- entries must correspond to the same index in rasters_flux16
+        mask_rasters_flux16 = gsub('max_flux', 'max_stage', rasters_flux16)
         max_flux = list(
-            rasters = Sys.glob('kalbarri2coralbay_highres_domains_max_flux_percentile_0.16_exrate_0.0004_hazard/*.tif'),
-            NA_below = 0.0015, # Compare to root-finding tolerance of 1e-03
+            rasters = rasters_flux16,
+            mask_rasters = mask_rasters_flux16,
             output_dir = './kalbarri2coralbay_max_flux_1in2500_16pc',
             output_vrt =   'kalbarri2coralbay_max_flux_1in2500_16pc.vrt'),
 
+        #
         # Max-speed rasters
+        #
+        rasters_speed16 = Sys.glob('kalbarri2coralbay_highres_domains_max_speed_percentile_0.16_exrate_0.0004_hazard/*.tif') 
+        # Mask results wherever this raster is NA -- entries must correspond to the same index in rasters_speed16
+        mask_rasters_speed16 = gsub('max_speed', 'max_stage', rasters_speed16)
         max_speed = list(
-            rasters = Sys.glob('kalbarri2coralbay_highres_domains_max_speed_percentile_0.16_exrate_0.0004_hazard/*.tif'),
-            NA_below = 0.0015, # Compare to root-finding tolerance of 1e-03
+            rasters = rasters_speed16,
+            mask_rasters = mask_rasters_speed16,
             output_dir = './kalbarri2coralbay_max_speed_1in2500_16pc',
             output_vrt =   'kalbarri2coralbay_max_speed_1in2500_16pc.vrt')
 
@@ -78,16 +91,22 @@ if(raster_data_list == '16pc'){
         # Min stage rasters -- not computed yet
 
         # Max-flux rasters
+        rasters_flux84 = Sys.glob('kalbarri2coralbay_highres_domains_max_flux_percentile_0.84_exrate_0.0004_hazard/*.tif')
+        # Mask results wherever this raster is NA -- entries must correspond to the same index in rasters_flux84
+        mask_rasters_flux84 = gsub('max_flux', 'max_stage', rasters_flux84)
         max_flux = list(
-            rasters = Sys.glob('kalbarri2coralbay_highres_domains_max_flux_percentile_0.84_exrate_0.0004_hazard/*.tif'),
-            NA_below = 0.0015, # Compare to root-finding tolerance of 1e-03
+            rasters = rasters_flux84,
+            mask_rasters = mask_rasters_flux84,
             output_dir = './kalbarri2coralbay_max_flux_1in2500_84pc',
             output_vrt =   'kalbarri2coralbay_max_flux_1in2500_84pc.vrt'),
 
         # Max-speed rasters
+        rasters_speed84 = Sys.glob('kalbarri2coralbay_highres_domains_max_speed_percentile_0.84_exrate_0.0004_hazard/*.tif')
+        # Mask results wherever this raster is NA -- entries must correspond to the same index in rasters_speed84
+        mask_rasters_speed84 = gsub('max_speed', 'max_stage', rasters_speed84)
         max_speed = list(
-            rasters = Sys.glob('kalbarri2coralbay_highres_domains_max_speed_percentile_0.84_exrate_0.0004_hazard/*.tif'),
-            NA_below = 0.0015, # Compare to root-finding tolerance of 1e-03
+            rasters = rasters_speed84,
+            mask_rasters = mask_rasters_speed84,
             output_dir = './kalbarri2coralbay_max_speed_1in2500_84pc',
             output_vrt =   'kalbarri2coralbay_max_speed_1in2500_84pc.vrt')
 
@@ -109,20 +128,39 @@ for(varname in names(rasters_to_process)){
     NA_above = rasters_to_process[[varname]]$NA_above # Might be NULL, treated below
     output_dir = rasters_to_process[[varname]]$output_dir
     output_vrt = rasters_to_process[[varname]]$output_vrt
+
+    mask_rasters = rasters_to_process[[varname]]$mask_rasters # Might be NULL, treated below
+    if(is.null(mask_rasters)) mask_rasters = rep("", length=length(rasters))
     
     dir.create(output_dir, recursive=TRUE, showWarnings=FALSE)        
 
-    threshold_raster<-function(filename, output_dir, NA_below, NA_above){
+    # Function to apply the thresholds and masking
+    threshold_and_mask_raster<-function(filename, mask_raster, output_dir, NA_below, NA_above){
+
         r1 = rast(filename)
         output_file = paste0(output_dir, '/', basename(filename))
+
+        # Clip above or below
         if (!is.null(NA_below)) r1[r1 < NA_below] = NA
         if (!is.null(NA_above)) r1[r1 > NA_above] = NA
+
+        # Mask
+        if (mask_raster != ""){
+            # Mask r1 where mask_raster is NA
+            r2 = is.na(rast(mask_raster))
+            r1[r2] = NA
+            rm(r2)
+        }
         writeRaster(r1, file=output_file, gdal=c('COMPRESS=DEFLATE'), overwrite=TRUE)
         rm(r1); gc()
         return(output_file)
     }
 
-    mclapply(rasters, threshold_raster, output_dir=output_dir, NA_below=NA_below, NA_above=NA_above, mc.cores=MC_CORES)
+    # Make them all
+    parallel_run_output = mcmapply(threshold_and_mask_raster, 
+        rasters, mask_rasters, 
+        moreargs=list(output_dir=output_dir, NA_below=NA_below, NA_above=NA_above), 
+        mc.cores=MC_CORES)
 
     # Make a vrt file
     mydir = getwd()
