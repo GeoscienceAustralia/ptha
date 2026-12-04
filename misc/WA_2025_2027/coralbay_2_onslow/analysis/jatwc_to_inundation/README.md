@@ -117,7 +117,9 @@ When we combine all the marine warning scenarios and take the point-wise max-sta
 
 To help understand how significant this inundation could be, it is useful to look at the maximum depth over all the marine warning scenarios. This can be computed with (e.g.):
 ```r
-Rscript compute_max_depths_for_marine_warning_scenarios.R "Geraldton Coast"
+Rscript compute_max_depths_for_marine_warning_scenarios.R "Gascoyne Coast"
+Rscript compute_max_depths_for_marine_warning_scenarios.R "Ningaloo Coast"
+Rscript compute_max_depths_for_marine_warning_scenarios.R "Pilbara Coast West"
 ```
 Beware that the rasters produced with this script apply only to the given coastal zone, and will be discontinuous with the rasters produced for neighbouring coastal zones. For example, the "Lancelin Coast" results will overlap into the "Geraldton Coast" zone, but the former are derived for scenarios having "Lancelin Coast Marine Warning", which is a different set of scenarios than those producing "Geraldton Coast Marine Warning".
 

@@ -46,6 +46,11 @@ model_outputs = list(
             'Gascoyne-Coast' = '../../kalbarri_2_coralbay/analysis/convert_max_stage_outputs_to_AHD/marine_warning_max_stage_AHD/Gascoyne-Coast/',
             'Ningaloo-Coast' = '../../kalbarri_2_coralbay/analysis/convert_max_stage_outputs_to_AHD/marine_warning_max_stage_AHD/Ningaloo-Coast/'
             ),
+        marine_warning_max_stage_above_background_sealevel = list(
+            'Geraldton-Coast' = '../../kalbarri_2_coralbay/analysis/jatwc_to_inundation/Inundation_zones/Geraldton-Coast/',
+            'Gascoyne-Coast'  = '../../kalbarri_2_coralbay/analysis/jatwc_to_inundation/Inundation_zones/Gascoyne-Coast/',
+            'Ningaloo-Coast'  = '../../kalbarri_2_coralbay/analysis/jatwc_to_inundation/Inundation_zones/Ningaloo-Coast/'
+            ),
         marine_warning_max_speed = list(
             'Geraldton-Coast' = '../../kalbarri_2_coralbay/analysis/jatwc_to_inundation/Inundation_zones/Geraldton-Coast/',
             'Gascoyne-Coast'  = '../../kalbarri_2_coralbay/analysis/jatwc_to_inundation/Inundation_zones/Gascoyne-Coast/',
@@ -56,11 +61,16 @@ model_outputs = list(
             'Gascoyne-Coast'  = '../../kalbarri_2_coralbay/analysis/jatwc_to_inundation/Inundation_zones/Gascoyne-Coast/',
             'Ningaloo-Coast'  = '../../kalbarri_2_coralbay/analysis/jatwc_to_inundation/Inundation_zones/Ningaloo-Coast/'
             ),
-        marine_warning_max_stage_above_background_sealevel = list(
+        marine_warning_max_depth = list(
             'Geraldton-Coast' = '../../kalbarri_2_coralbay/analysis/jatwc_to_inundation/Inundation_zones/Geraldton-Coast/',
             'Gascoyne-Coast'  = '../../kalbarri_2_coralbay/analysis/jatwc_to_inundation/Inundation_zones/Gascoyne-Coast/',
             'Ningaloo-Coast'  = '../../kalbarri_2_coralbay/analysis/jatwc_to_inundation/Inundation_zones/Ningaloo-Coast/'
             ),
+        marine_warning_flood_hazard_categories = list(
+            'Geraldton-Coast' = '../../kalbarri_2_coralbay/analysis/flood_hazard_categories/kalbarri2coralbay_flood_hazard_categories_Geraldton-Coast_marine_warning/',
+            'Gascoyne-Coast'  = '../../kalbarri_2_coralbay/analysis/flood_hazard_categories/kalbarri2coralbay_flood_hazard_categories_Gascoyne-Coast_marine_warning/',
+            'Ningaloo-Coast'  = '../../kalbarri_2_coralbay/analysis/flood_hazard_categories/kalbarri2coralbay_flood_hazard_categories_Ningaloo-Coast_marine_warning/'
+        ),
         min_jatwc_h_statistic_causing_inundation = list(
             'Geraldton-Coast' = '../../kalbarri_2_coralbay/analysis/jatwc_to_inundation/Inundation_zones/Geraldton-Coast/',
             'Gascoyne-Coast'  = '../../kalbarri_2_coralbay/analysis/jatwc_to_inundation/Inundation_zones/Gascoyne-Coast/',
@@ -76,6 +86,7 @@ model_outputs = list(
         max_speed_1in2500_16pc = '../../kalbarri_2_coralbay/analysis/probabilistic_inundation/kalbarri2coralbay_max_speed_1in2500_16pc/',
         max_flux_1in2500_84pc =  '../../kalbarri_2_coralbay/analysis/probabilistic_inundation/kalbarri2coralbay_max_flux_1in2500_84pc/',
         max_flux_1in2500_16pc =  '../../kalbarri_2_coralbay/analysis/probabilistic_inundation/kalbarri2coralbay_max_flux_1in2500_16pc/',
+        flood_hazard_categories_1in2500_84pc = '../../kalbarri_2_coralbay/analysis/flood_hazard_categories/kalbarri2coralbay_flood_hazard_categories_1in2500_84pc/',
         inundation_rate_logic_tree_mean = '../../kalbarri_2_coralbay/analysis/probabilistic_inundation/ptha18-kalbarri2coralbay-hazard/highres_depth_with_variance/ptha18-kalbarri2coralbay-hazard-depth-LogicTreeMean-sum_of_source_zones/',
         inundation_rate_84pc = '../../kalbarri_2_coralbay/analysis/probabilistic_inundation/ptha18-kalbarri2coralbay-hazard/highres_depth_epistemic_uncertainty/84pc/ptha18-kalbarri2coralbay-hazard-depth_exrate_0.001_0.84_sum_of_source_zones/',
         inundation_rate_16pc = '../../kalbarri_2_coralbay/analysis/probabilistic_inundation/ptha18-kalbarri2coralbay-hazard/highres_depth_epistemic_uncertainty/16pc/ptha18-kalbarri2coralbay-hazard-depth_exrate_0.001_0.16_sum_of_source_zones/'
@@ -169,24 +180,36 @@ process_single_model<-function(model_files, model_output_dir, model_name){
         # 'marine-warning-max-stage-AHD' tifs
         copy_tifs_and_make_vrt(model_files$marine_warning_max_stage_AHD[[jatwc_zone]],
             paste0(jatwc_zone_output_dir, '/', jatwc_zone, '_marine_warning_max_stage_AHD'),
-            output_vrt_basename=paste0(jatwc_zone, '_marine_waring_max_stage_AHD.vrt'))
+            output_vrt_basename=paste0(jatwc_zone, '_marine_warning_max_stage_AHD.vrt'))
 
         # 'marine-warning-max-speed' tifs
         copy_tifs_and_make_vrt(model_files$marine_warning_max_speed[[jatwc_zone]],
             paste0(jatwc_zone_output_dir, '/', jatwc_zone, '_marine_warning_max_speed'),
-            output_vrt_basename=paste0(jatwc_zone, '_marine_waring_max_speed.vrt'),
+            output_vrt_basename=paste0(jatwc_zone, '_marine_warning_max_speed.vrt'),
             tif_name_restriction_grep="marine_warning_max_speed_")
 
         # 'marine-warning-max-flux' tifs
         copy_tifs_and_make_vrt(model_files$marine_warning_max_flux[[jatwc_zone]],
             paste0(jatwc_zone_output_dir, '/', jatwc_zone, '_marine_warning_max_flux'),
-            output_vrt_basename=paste0(jatwc_zone, '_marine_waring_max_flux.vrt'),
+            output_vrt_basename=paste0(jatwc_zone, '_marine_warning_max_flux.vrt'),
             tif_name_restriction_grep="marine_warning_max_flux_")
+
+        # 'marine-warning-max-depth' tifs
+        copy_tifs_and_make_vrt(model_files$marine_warning_max_depth[[jatwc_zone]],
+            paste0(jatwc_zone_output_dir, '/', jatwc_zone, '_marine_warning_max_depth'),
+            output_vrt_basename=paste0(jatwc_zone, '_marine_warning_max_depth.vrt'),
+            tif_name_restriction_grep="marine_warning_max_depth_")
+
+        # 'marine-warning-flood_hazard_category' tifs
+        copy_tifs_and_make_vrt(model_files$marine_warning_flood_hazard_categories[[jatwc_zone]],
+            paste0(jatwc_zone_output_dir, '/', jatwc_zone, '_marine_warning_flood_hazard_categories'),
+            output_vrt_basename=paste0(jatwc_zone, '_marine_warning_flood_hazard_categories.vrt'),
+            tif_name_restriction_grep="marine_warning_hazard_categories_")
 
         # 'marine-warning-max-stage-above-background-sealevel'
         copy_tifs_and_make_vrt(model_files$marine_warning_max_stage_above_background_sealevel[[jatwc_zone]],
             paste0(jatwc_zone_output_dir, '/', jatwc_zone, '_marine_warning_max_stage_above_background_sealevel'),
-            output_vrt_basename=paste0(jatwc_zone, '_marine_waring_max_stage_above_background_sealevel.vrt'),
+            output_vrt_basename=paste0(jatwc_zone, '_marine_warning_max_stage_above_background_sealevel.vrt'),
             tif_name_restriction_grep="marine_warning_max_stage_")
 
         # Min_jatwc_h causing inundation
@@ -248,6 +271,11 @@ process_single_model<-function(model_files, model_output_dir, model_name){
     copy_tifs_and_make_vrt(model_files$max_stage_above_background_sealevel_1in2500_16pc,
         output_folder = paste0(model_output_dir, '/max_stage_above_background_sealevel_1in2500_16pc'),
         output_vrt_basename = paste0('all_max_stage_above_background_sealevel_1in2500_16pc_', model_name, '.vrt'))
+
+    # flood hazard categories
+    copy_tifs_and_make_vrt(model_files$flood_hazard_categories_1in2500_84pc,
+        output_folder = paste0(model_output_dir, '/flood_hazard_categories_1in2500_84pc'),
+        output_vrt_basename = paste0('all_flood_hazard_categories_1in2500_84pc_', model_name, '.vrt'))
 
 
     # rate of inundation (logic tree mean)
