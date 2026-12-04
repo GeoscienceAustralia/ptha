@@ -17,6 +17,16 @@ if(raster_data_list == '16pc'){
     # INPUTS, 16th percentile case
     #
 
+    # Prepare inputs for flux with masking
+    rasters_flux16 = Sys.glob('kalbarri2coralbay_highres_domains_max_flux_percentile_0.16_exrate_0.0004_hazard/*.tif')
+    # Mask results wherever max-stage is NA -- entries must correspond to the same index in rasters_flux16
+    mask_rasters_flux16 = gsub('max_flux', 'max_stage', rasters_flux16)
+
+    # Prepare inputs for speed with masking
+    rasters_speed16 = Sys.glob('kalbarri2coralbay_highres_domains_max_speed_percentile_0.16_exrate_0.0004_hazard/*.tif') 
+    # Mask results wherever this raster is NA -- entries must correspond to the same index in rasters_speed16
+    mask_rasters_speed16 = gsub('max_speed', 'max_stage', rasters_speed16)
+
     rasters_to_process = list(
 
         #
@@ -42,9 +52,6 @@ if(raster_data_list == '16pc'){
         #
         # Max-flux rasters
         #
-        rasters_flux16 = Sys.glob('kalbarri2coralbay_highres_domains_max_flux_percentile_0.16_exrate_0.0004_hazard/*.tif')
-        # Mask results wherever this raster is NA -- entries must correspond to the same index in rasters_flux16
-        mask_rasters_flux16 = gsub('max_flux', 'max_stage', rasters_flux16)
         max_flux = list(
             rasters = rasters_flux16,
             mask_rasters = mask_rasters_flux16,
@@ -54,9 +61,6 @@ if(raster_data_list == '16pc'){
         #
         # Max-speed rasters
         #
-        rasters_speed16 = Sys.glob('kalbarri2coralbay_highres_domains_max_speed_percentile_0.16_exrate_0.0004_hazard/*.tif') 
-        # Mask results wherever this raster is NA -- entries must correspond to the same index in rasters_speed16
-        mask_rasters_speed16 = gsub('max_speed', 'max_stage', rasters_speed16)
         max_speed = list(
             rasters = rasters_speed16,
             mask_rasters = mask_rasters_speed16,
@@ -71,16 +75,30 @@ if(raster_data_list == '16pc'){
     # INPUTS, 84th percentile case
     #
 
+    # Prepare inputs for flux with masking
+    rasters_flux84 = Sys.glob('kalbarri2coralbay_highres_domains_max_flux_percentile_0.84_exrate_0.0004_hazard/*.tif')
+    # Mask results wherever this raster is NA -- entries must correspond to the same index in rasters_flux84
+    mask_rasters_flux84 = gsub('max_flux', 'max_stage', rasters_flux84)
+
+    # Prepare inputs for speed with masking
+    rasters_speed84 = Sys.glob('kalbarri2coralbay_highres_domains_max_speed_percentile_0.84_exrate_0.0004_hazard/*.tif')
+    # Mask results wherever this raster is NA -- entries must correspond to the same index in rasters_speed84
+    mask_rasters_speed84 = gsub('max_speed', 'max_stage', rasters_speed84)
+
     rasters_to_process = list(
 
+        #
         # Max-depth rasters -- no need to limit because rasters only pickup values where depth is above 1 mm regardless
+        #
         max_depth = list(
             rasters = Sys.glob('kalbarri2coralbay_highres_domains_depth_percentile_0.84_exrate_0.0004_hazard/*.tif'),
             NA_below = 0.0, # We don't need to limit this, but it's handy to take advantage of the file renaming.
             output_dir = './kalbarri2coralbay_max_depth_1in2500_84pc',
             output_vrt =   'kalbarri2coralbay_max_depth_1in2500_84pc.vrt'),
 
+        #
         # Max-stage rasters -- no need to limit because rasters only pickup values where depth is above 1 mm regardless
+        #
         max_stage = list(
             rasters = Sys.glob('kalbarri2coralbay_highres_domains_max_stage_percentile_0.84_exrate_0.0004_hazard/*.tif'),
             NA_below = -999.0, # We don't need to limit this, but it's handy to take advantage of the file renaming.
@@ -90,10 +108,6 @@ if(raster_data_list == '16pc'){
         # Neg-max-stage rasters -- not computed yet
         # Min stage rasters -- not computed yet
 
-        # Max-flux rasters
-        rasters_flux84 = Sys.glob('kalbarri2coralbay_highres_domains_max_flux_percentile_0.84_exrate_0.0004_hazard/*.tif')
-        # Mask results wherever this raster is NA -- entries must correspond to the same index in rasters_flux84
-        mask_rasters_flux84 = gsub('max_flux', 'max_stage', rasters_flux84)
         max_flux = list(
             rasters = rasters_flux84,
             mask_rasters = mask_rasters_flux84,
@@ -101,9 +115,6 @@ if(raster_data_list == '16pc'){
             output_vrt =   'kalbarri2coralbay_max_flux_1in2500_84pc.vrt'),
 
         # Max-speed rasters
-        rasters_speed84 = Sys.glob('kalbarri2coralbay_highres_domains_max_speed_percentile_0.84_exrate_0.0004_hazard/*.tif')
-        # Mask results wherever this raster is NA -- entries must correspond to the same index in rasters_speed84
-        mask_rasters_speed84 = gsub('max_speed', 'max_stage', rasters_speed84)
         max_speed = list(
             rasters = rasters_speed84,
             mask_rasters = mask_rasters_speed84,
