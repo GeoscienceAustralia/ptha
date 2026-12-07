@@ -10,7 +10,7 @@
 
 source ../../modules_R_431.sh
 
-PERCENTILE=0.16 # epistemic uncertainty percentile
+PERCENTILE=0.84 # epistemic uncertainty percentile
 EXRATE=0.0004 # events per year 
 MINSEARCH=adaptive_minimum # Lower limit to uniroot search (for efficiency)
 MAXSEARCH=adaptive_maximum # Upper limit to uniroot search (for efficiency)

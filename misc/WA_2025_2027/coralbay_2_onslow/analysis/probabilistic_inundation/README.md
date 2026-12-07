@@ -76,17 +76,11 @@ for i in threshold_given_exrate_epi_percentile_*.pbs; do echo $i ; qsub $i; mv $
 4. Some of the jobs might fail due to running out of time. 
 You could make new qsub scripts for the cases that didn't complete by suitably modifying
 ```{bash}
-    Rscript make_failed_threshold_epistemic_uncertainty_jobs.R
+Rscript make_failed_threshold_epistemic_uncertainty_jobs.R
 ```
 Alternatively, consider manually editing the failed qsub scripts (e.g. to increase the time)
 
 5. When the jobs are finished, go into the created folders and make vrt files.
-
-## Tsunami arrival times
-Compute the minimum and average arrival times over the the scenarios using
-```{bash}
-    qsub run_compute_arrival_time_minima_and_scenario_average.pbs
-```
 
 6. Tidy the lower bounds of key variables - modify script as needed. 
 ```{bash}
