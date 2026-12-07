@@ -12,7 +12,7 @@ var_output_dirs = list(
 
 # Do calculations for domains between these indices (inclusive)
 MIN_INDEX_ALL = 2 # Avoid the global domain -- it's big and expensive and not very informative.
-MAX_INDEX_ALL = 146 #
+MAX_INDEX_ALL = 158 #
 
 # Th template_script_name file contains placeholders for the min_domain_index
 # (__MIN_DOMAIN_INDEX__) and the max_domain_index (__MAX_DOMAIN_INDEX__) and

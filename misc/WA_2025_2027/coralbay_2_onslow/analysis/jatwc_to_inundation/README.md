@@ -109,6 +109,8 @@ This includes a special treatment of areas where the initial sea level was set l
 The script [make_elevation_contours.R](make_elevation_contours.R) can make elevation contours from our inundation model, for domains inside each ATWS zone. Run with (e.g.):
 ```r
 Rscript make_elevation_contours.R "Geraldton Coast"
+Rscript compute_max_depths_for_marine_warning_scenarios.R "Ningaloo Coast"
+Rscript compute_max_depths_for_marine_warning_scenarios.R "Pilbara Coast West"
 ```
 
 # How to compute the depth maxima over all marine warning scenarios
