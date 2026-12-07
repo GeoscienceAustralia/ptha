@@ -93,3 +93,9 @@ Compute the minimum and average arrival times over the the scenarios using
 Rscript tidy_bounds_in_thresholds_at_exceedance_rate_of_epistemic_uncertainty_percentile.R '84pc'
 Rscript tidy_bounds_in_thresholds_at_exceedance_rate_of_epistemic_uncertainty_percentile.R '16pc'
 ```
+
+## Tsunami arrival times
+Compute the minimum and average arrival times over the the scenarios using
+```{bash}
+    qsub run_compute_arrival_time_minima_and_scenario_average.pbs
+```
