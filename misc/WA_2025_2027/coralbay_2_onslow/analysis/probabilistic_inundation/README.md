@@ -76,7 +76,7 @@ for i in threshold_given_exrate_epi_percentile_*.pbs; do echo $i ; qsub $i; mv $
 4. Some of the jobs might fail due to running out of time. 
 You could make new qsub scripts for the cases that didn't complete by suitably modifying
 ```{bash}
-    make_failed_threshold_epistemic_uncertainty_jobs.R
+Rscript make_failed_threshold_epistemic_uncertainty_jobs.R
 ```
 Alternatively, consider manually editing the failed qsub scripts (e.g. to increase the time)
 
@@ -86,4 +86,10 @@ Alternatively, consider manually editing the failed qsub scripts (e.g. to increa
 ```{bash}
 Rscript tidy_bounds_in_thresholds_at_exceedance_rate_of_epistemic_uncertainty_percentile.R '84pc'
 Rscript tidy_bounds_in_thresholds_at_exceedance_rate_of_epistemic_uncertainty_percentile.R '16pc'
+```
+
+## Tsunami arrival times
+Compute the minimum and average arrival times over the the scenarios using
+```{bash}
+    qsub run_compute_arrival_time_minima_and_scenario_average.pbs
 ```
