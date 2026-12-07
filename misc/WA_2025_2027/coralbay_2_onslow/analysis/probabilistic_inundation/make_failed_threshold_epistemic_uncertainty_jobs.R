@@ -5,14 +5,14 @@ varnames = c('depth', 'max_stage', 'max_speed', 'max_flux')
 
 # Where did the previous script save tifs for each variable
 var_output_dirs = list(
-    'depth' = 'coralbay2onslow_highres_domains_depth_percentile_0.84_exrate_0.0004_hazard',
-    'max_flux' = 'coralbay2onslow_highres_domains_max_flux_percentile_0.84_exrate_0.0004_hazard',
-    'max_speed' = 'coralbay2onslow_highres_domains_max_speed_percentile_0.84_exrate_0.0004_hazard',
-    'max_stage' = 'coralbay2onslow_highres_domains_max_stage_percentile_0.84_exrate_0.0004_hazard')
+    'depth' = 'coralbay2onslow_highres_domains_depth_percentile_0.16_exrate_0.0004_hazard',
+    'max_flux' = 'coralbay2onslow_highres_domains_max_flux_percentile_0.16_exrate_0.0004_hazard',
+    'max_speed' = 'coralbay2onslow_highres_domains_max_speed_percentile_0.16_exrate_0.0004_hazard',
+    'max_stage' = 'coralbay2onslow_highres_domains_max_stage_percentile_0.16_exrate_0.0004_hazard')
 
 # Do calculations for domains between these indices (inclusive)
 MIN_INDEX_ALL = 2 # Avoid the global domain -- it's big and expensive and not very informative.
-MAX_INDEX_ALL = 158 #
+MAX_INDEX_ALL = 146 #
 
 # Th template_script_name file contains placeholders for the min_domain_index
 # (__MIN_DOMAIN_INDEX__) and the max_domain_index (__MAX_DOMAIN_INDEX__) and

@@ -1,7 +1,7 @@
 #!/bin/bash
 #PBS -P w85
 #PBS -q normal
-#PBS -l walltime=24:00:00
+#PBS -l walltime=12:00:00
 #PBS -l mem=190GB
 #PBS -l ncpus=48
 #PBS -l jobfs=20GB
@@ -10,7 +10,7 @@
 
 source ../../modules_R_431.sh
 
-PERCENTILE=0.84 # epistemic uncertainty percentile
+PERCENTILE=0.16 # epistemic uncertainty percentile
 EXRATE=0.0004 # events per year 
 MINSEARCH=adaptive_minimum # Lower limit to uniroot search (for efficiency)
 MAXSEARCH=adaptive_maximum # Upper limit to uniroot search (for efficiency)
