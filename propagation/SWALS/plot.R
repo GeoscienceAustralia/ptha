@@ -737,12 +737,22 @@ multidomain_image<-function(multidomain_dir, variable, time_index,
         xs = ncvar_get(fid, 'x')
         ys = ncvar_get(fid, 'y')
       
-        # Get the variable of interest 
-        if(fid$var[[variable]]$ndim > 2){
-            var = ncvar_get(fid, variable, start=c(1,1, time_index), 
-                            count=c(-1,-1,1))
-        }else{
-            var = ncvar_get(fid, variable)
+        # Get the variable of interest
+        if (variable == "speed") {
+            uh = ncvar_get(fid, "uh", start=c(1,1, time_index), count=c(-1,-1,1))
+            vh = ncvar_get(fid, "vh", start=c(1,1, time_index), count=c(-1,-1,1))
+            elev = ncvar_get(fid, "elevation0")
+            stage = ncvar_get(fid, "stage", start=c(1,1, time_index), count=c(-1,-1,1))
+            h =  pmax(0, stage - elev)
+            var = sqrt(uh^2 + vh^2) / (h)
+            var[h <= dry_depth] = NA
+        } else {
+            if(fid$var[[variable]]$ndim > 2){
+                var = ncvar_get(fid, variable, start=c(1,1, time_index), 
+                                count=c(-1,-1,1))
+            }else{
+                var = ncvar_get(fid, variable)
+            }
         }
 
         is_priority = ncvar_get(fid, 'is_priority_domain')

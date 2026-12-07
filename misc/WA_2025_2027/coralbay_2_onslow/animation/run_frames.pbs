@@ -1,7 +1,7 @@
 #!/bin/bash
 #PBS -P w85
 #PBS -q normalsr
-#PBS -l walltime=01:00:00
+#PBS -l walltime=04:00:00
 #PBS -l mem=1000GB
 #PBS -l ncpus=208
 #PBS -l jobfs=10gb
@@ -21,3 +21,5 @@ Rscript make_frames.R cape_range;
 Rscript make_frames.R onslow;
 Rscript make_frames.R coral_bay;
 Rscript make_frames.R indian_ocean;
+Rscript make_frames.R shark_bay;
+Rscript make_frames.R shelter_bay;

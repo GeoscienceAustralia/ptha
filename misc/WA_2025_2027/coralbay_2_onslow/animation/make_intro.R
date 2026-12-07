@@ -4,22 +4,22 @@ library(magick)
 library(purrr)
 library(dplyr)
 
-source("input/sumatra_2004.in.R")
+source("input/sumatra_2005.in.R")
 
 n_slides <- c(8 * scenario$fps, 8 * scenario$fps, 0 * scenario$fps)
 
 ga_logo <- image_read("input/intro_images/geoscience_inline.png")
-ga_logo <- image_scale(ga_logo, "x200")
+ga_logo <- image_scale(ga_logo, "x180")
 # ga_logo <- image_extent(ga_logo, "1260x100", gravity = "east", color = "white")
 right_logo_pad <- image_blank(20, 100, "white")
 ga_logo <- image_append(c(ga_logo, right_logo_pad))
 
 dfes_logo <- image_read("input/intro_images/DFES_Safer_State_Logo_Landscape-Blue-01.png")
-dfes_logo <- image_scale(dfes_logo, "x200") %>%
-  image_crop("400x200")
+dfes_logo <- image_scale(dfes_logo, "x180") %>%
+  image_crop("400x180")
 
 logo <- image_append(c(dfes_logo, right_logo_pad, ga_logo))
-logo <- image_extent(logo, "1260x200", gravity = "east", color = "white")
+logo <- image_extent(logo, "1260x180", gravity = "east", color = "white")
 
 
 intro_dir <- file.path(scenario$dir, "intro")
