@@ -621,10 +621,9 @@ module domain_mod
         end subroutine
 
         subroutine forcing_subroutine(domain, dt)
-            !! The user can provide a boundary subroutine which is supposed to update
-            !! the domain boundaries. It is called by domain%update_boundary whenever
-            !! a boundary update is required by the timestepping_method. Note that
-            !! this may well mean 'boundary_fun' is not required
+            !! The user can provide a forcing subroutine which is called by domain%update_U via domain%apply_forcing. 
+            !! Actually one can provide multiple such routines, see the comments around domain%store_forcing and 
+            !! the forcing_term_type. 
             import domain_type, dp
             implicit none
             type(domain_type), intent(inout):: domain
