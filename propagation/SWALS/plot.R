@@ -739,6 +739,7 @@ multidomain_image<-function(multidomain_dir, variable, time_index,
       
         # Get the variable of interest
         if (variable == "speed") {
+            # Special case for speed
             uh = ncvar_get(fid, "uh", start=c(1,1, time_index), count=c(-1,-1,1))
             vh = ncvar_get(fid, "vh", start=c(1,1, time_index), count=c(-1,-1,1))
             elev = ncvar_get(fid, "elevation0")
@@ -747,10 +748,13 @@ multidomain_image<-function(multidomain_dir, variable, time_index,
             var = sqrt(uh^2 + vh^2) / (h)
             var[h <= dry_depth] = NA
         } else {
+            # General case
             if(fid$var[[variable]]$ndim > 2){
+                # Time varying variable
                 var = ncvar_get(fid, variable, start=c(1,1, time_index), 
                                 count=c(-1,-1,1))
             }else{
+                # Static variable
                 var = ncvar_get(fid, variable)
             }
         }
