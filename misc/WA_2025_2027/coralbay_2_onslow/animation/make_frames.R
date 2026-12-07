@@ -60,7 +60,7 @@ this_shots <- left_join(scene, shots, by = "dir")
 if (nrow(this_shots) == 0) {
   stop(paste0("No frames required for requested dir: ", scene$dir))
 }
-glimpse(this_shots)
+
 time_index <- unique(unlist(mapply(seq, this_shots$start, this_shots$end)))
 if (!all(time_index %in% scenario$time_index)) {
   stop("The shots requested a time index not in netCDF file.")

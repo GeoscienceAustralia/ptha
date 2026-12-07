@@ -11,8 +11,6 @@ scenario <- list(
   dir = "sumatra_2004",
   info_text = "The Indian Ocean tsunami was generated on 26/12/2004 by a Magnitude 9.2 earthquake near Sumatra, Indonesia.\n\n
   Geoscience Australia modelled the tsunami from the earthquake source to the coast of Western Australia.",
-  info_text_2 = "",
-  info_text_3 = "",
   fps = 24,
   zlim = c(-0.5, 0.5)
 )
@@ -28,8 +26,6 @@ shots <- rbind(
     tibble(dir = "coral_bay", start = 120*4.5+1, end = 120*8, file_pattern = "frame_%03d.png"),
     tibble(dir = "midwest_gascoyne", start = 120*5+1, end = 120*8, file_pattern = "frame_%03d.png"),
     tibble(dir = "indian_ocean", start = 120*8+1, end = 120*10+1, file_pattern = "frame_%03d.png")
-    #,
-    # tibble(dir = "../outro", start = 1, end = 192, file_pattern = "outro_%03d.png")
 ) %>%
     # see how long they'll be with their framerate
     mutate(sec = (end - start) / scenario$fps)

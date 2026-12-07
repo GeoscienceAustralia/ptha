@@ -10,8 +10,6 @@ scenario <- list(
   title = "2006 Java Tsunami",
   dir = "java_2006",
   info_text = "",
-  info_text_2 = "",
-  info_text_3 = "",
   fps = 24,
   # zlim = c(-0.5, 0.5)
   zlim = c(0, 0.5)
@@ -30,8 +28,6 @@ shots <- rbind(
     tibble(dir = "shelter_bay", start = 361, end = 540, file_pattern = "frame_%03d.png"),
     tibble(dir = "midwest_gascoyne", start = 421, end = 960, file_pattern = "frame_%03d.png"),
     tibble(dir = "indian_ocean", start = 961, end = 1201, file_pattern = "frame_%03d.png")
-    #,
-    # tibble(dir = "../outro", start = 1, end = 192, file_pattern = "outro_%03d.png")
 ) %>%
     # see how long they'll be with their framerate
     mutate(sec = (end - start) / scenario$fps)
