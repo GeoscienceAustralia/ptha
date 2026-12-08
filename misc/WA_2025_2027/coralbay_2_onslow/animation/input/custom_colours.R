@@ -39,3 +39,13 @@ colorRampPaletteAlpha <- function(colors, n = 32, interpolate = "linear") {
   cr <- addalpha(cr, l$y / 255.0)
   return(cr)
 }
+
+viridis_speed_cols <- function(n = 1024, alpha = 0.7) {
+  cols <- c("#e5ecee", "#fcffa4", "#fca50a", "#dd513a", "#932667", "#420a68", "#000004")
+  ocls <- addalpha(cols, alpha = alpha)
+  cols <- colorRampPaletteAlpha(
+    cols,
+    n = n
+  )
+  cols
+}

@@ -17,6 +17,7 @@ source("/g/data/w85/tsunami/CODE/gadi/ptha_mm/propagation/SWALS/plot.R")
 #' @param ur Numeric vector of length 2. Upper-right (lon, lat) of the plot extent.
 #' @param plot_config List. Plot configuration options including:
 #'   \itemize{
+#'     \item flow variable: Variable in netcdf "stage", "uh, "vh", "speed", "elevation0"...
 #'     \item width, height: Dimensions of the output image in pixels.
 #'     \item zlim: Numeric vector specifying colour scale limits.
 #'     \item cols: Colour palette for water levels.
@@ -24,6 +25,7 @@ source("/g/data/w85/tsunami/CODE/gadi/ptha_mm/propagation/SWALS/plot.R")
 #'     \item legend_line: Positioning for legend text.
 #'     \item add_backdrop: Logical, whether to include the backdrop imagery.
 #'     \item add_scale_bar: Logical, whether to include a scale bar.
+#'     \item legend_label: String. e.g. "water level (m)"
 #'   }
 #' @param cities Data frame or NA. Optional city labels with columns: lon, lat, name, cex, colour.
 #' @param site_grids Character vector or NA. Optional paths to site-specific grid files.
@@ -85,7 +87,7 @@ make_image_2d <- function(t, dir_save, backdrop, multidomain_dir, ll, ur, plot_c
     nlevel = length(plot_config$cols) + 1,
     legend.args = list(
       cex = plot_config$cex.axis,
-      text = "water level (m)",
+      text = plot_config$legend_label,
       side = 4,
       line = plot_config$legend_line
     ),
@@ -114,7 +116,7 @@ make_image_2d <- function(t, dir_save, backdrop, multidomain_dir, ll, ur, plot_c
   # add the stage
   multidomain_image(
     multidomain_dir,
-    variable = "stage",
+    variable = plot_config$flow_variable,
     time_index = t,
     xlim = xlim,
     ylim = ylim,

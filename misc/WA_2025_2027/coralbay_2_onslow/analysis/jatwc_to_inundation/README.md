@@ -108,7 +108,9 @@ This includes a special treatment of areas where the initial sea level was set l
 # How to make the elevation contours
 The script [make_elevation_contours.R](make_elevation_contours.R) can make elevation contours from our inundation model, for domains inside each ATWS zone. Run with (e.g.):
 ```r
-Rscript make_elevation_contours.R "Geraldton Coast"
+Rscript make_elevation_contours.R "Gascoyne Coast"
+Rscript make_elevation_contours.R "Ningaloo Coast"
+Rscript make_elevation_contours.R "Pilbara Coast West"
 ```
 
 # How to compute the depth maxima over all marine warning scenarios
@@ -121,7 +123,7 @@ Rscript compute_max_depths_for_marine_warning_scenarios.R "Gascoyne Coast"
 Rscript compute_max_depths_for_marine_warning_scenarios.R "Ningaloo Coast"
 Rscript compute_max_depths_for_marine_warning_scenarios.R "Pilbara Coast West"
 ```
-Beware that the rasters produced with this script apply only to the given coastal zone, and will be discontinuous with the rasters produced for neighbouring coastal zones. For example, the "Lancelin Coast" results will overlap into the "Geraldton Coast" zone, but the former are derived for scenarios having "Lancelin Coast Marine Warning", which is a different set of scenarios than those producing "Geraldton Coast Marine Warning".
+Beware that the rasters produced with this script apply only to the given coastal zone, and will be discontinuous with the rasters produced for neighbouring coastal zones. For example, the "Gascoyne Coast" results will overlap into the "Ningaloo Coast" zone, but the former are derived for scenarios having "Gascoyne Coast Marine Warning", which is a different set of scenarios than those producing "Ningaloo Coast Marine Warning".
 
 # Notes on the code
 

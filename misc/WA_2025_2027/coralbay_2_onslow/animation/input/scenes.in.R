@@ -52,7 +52,7 @@ scenes <- bind_rows(
   ),
   tibble(
     title = "Onslow",
-    domains = list(c(68, 69, 73, 74, 117, 118, 119, 120, 121, 122, 123, 124)),
+    domains = list(c(68:69, 73:74, 119:129)),
     ll_x = 114.95,
     ll_y = -21.71,
     ur_x = 115.27,
@@ -65,7 +65,7 @@ scenes <- bind_rows(
   ),
   tibble(
     title = "Cape Range",
-    domains = list(c(26, 27, seq(56, 73), seq(105, 116), seq(125, 133))),
+    domains = list(c(26, 27, seq(56, 73), seq(105, 118), seq(130, 142))),
     ll_x = 113.36,
     ll_y = -22.36,
     ur_x = 114.66,
@@ -78,7 +78,7 @@ scenes <- bind_rows(
   ),
   tibble(
     title = "Coral Bay",
-    domains = list(c(53, 147, 148, 149)),
+    domains = list(c(53, 156:158)),
     ll_x = 113.673,
     ll_y = -23.165,
     ur_x = 113.836,
@@ -99,6 +99,32 @@ scenes <- bind_rows(
     dbox = list(1),
     osm_zoom = 3,
     dir = "indian_ocean",
+    cities = list(NA),
+    plot_initial_conditions = FALSE
+  ),
+  tibble(
+    title = "Shark Bay",
+    domains = list(c(1, 11:19, 41:46, 147:155)),
+    ll_x = 112,
+    ll_y = -26.7,
+    ur_x = 114.5,
+    ur_y = -24.7,
+    dbox = list(0.5),
+    osm_zoom = 8,
+    dir = "shark_bay",
+    cities = list(cities),
+    plot_initial_conditions = FALSE
+  ),
+  tibble(
+    title = "Shelter Bay",
+    domains = list(c(11:19)),
+    ll_x = 113.0,
+    ll_y = -26.4,
+    ur_x = 113.4,
+    ur_y = -25.9,
+    dbox = list(0.1),
+    osm_zoom = 10,
+    dir = "shelter_bay",
     cities = list(NA),
     plot_initial_conditions = FALSE
   )

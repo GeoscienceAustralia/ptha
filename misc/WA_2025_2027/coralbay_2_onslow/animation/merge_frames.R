@@ -1,14 +1,14 @@
-#' Copy frames into frames directory with fresh counting then
-#' combine into a movie with ffmpeg
+#' Make symlink to fresh frames directory and count
+#' then combine into a movie with ffmpeg
 library(tibble)
 
 
 # load camera shots data frame
-source("input/sumatra_2004.in.R")
+# source("input/java_2006.in.R")
+source("input/sumatra_2005.in.R")
+flow_variable <- "speed"
 
-
-
-frame_dir <- file.path(scenario$dir, "frames")
+frame_dir <- file.path(scenario$dir, flow_variable, "frames")
 stopifnot(!dir.exists(frame_dir))
 dir.create(frame_dir)
 
@@ -17,44 +17,36 @@ i <- 0
 
 print(paste0("Copying all png files into ", frame_dir, " with single frame count."))
 for (scene_idx in seq_len(nrow(shots))) {
-    scene <- shots[scene_idx, ]
+  scene <- shots[scene_idx, ]
+  tt <- seq.int(scene$start, scene$end)
+  filenames <- sprintf(scene$file_pattern, tt)
 
-    for (t in seq(scene$start, scene$end)) {
-        img <- file.path(scenario$dir, scene$dir, sprintf(scene$file_pattern, t))
-        if (!file.exists(img)) stop(img)
-        new_name <- file.path(frame_dir, sprintf("frame_%05d.png", i))
+  if (scene$dir == "intro") {
+    src <- file.path(scenario$dir, scene$dir, filenames)
+  } else {
+    src <- file.path(scenario$dir, flow_variable, scene$dir, filenames)
+  }
+  src <- normalizePath(src, mustWork = TRUE)
 
-        if (!file.exists(new_name)) {
-          file.copy(img, new_name)
-        }
-        i <- i + 1
-    }
+  missing <- !file.exists(src)
+  if (any(missing)) {stop("Missing image: ", src[which(missing)[1]])}
+
+  dest <- file.path(
+    frame_dir,
+    sprintf("frame_%05d.png", seq.int(i, length.out = length(src)))
+  )
+  to_link <- !file.exists(dest)
+
+  # make symlinks
+  ok <- file.symlink(from = src[to_link], to   = dest[to_link])
+  if (!all(ok)) {stop("Failed to create symlink: ", dest[to_link][which(!ok)[1]])}
+
+  i <- i + length(src)
 }
-
-# print(paste0("Copying extra png files into ", frame_dir, " with single frame count."))
-# i <- length(list.files(frame_dir)) 
-# scene <- shots[nrow(shots), ]
-
-# for (t in seq(scene$start, scene$end)) {
-#     img <- file.path(scenario$dir, scene$dir, sprintf(scene$file_pattern, t))
-#     if (!file.exists(img)) stop(img)
-#     new_name <- file.path(frame_dir, sprintf("frame_%05d.png", i))
-
-#     file.copy(img, new_name)
-#     i <- i + 1
-# }
-
 # merge shots into movie
+path_save <- file.path(scenario$dir, flow_variable, paste0(scenario$dir, ".mp4"))
 system(
-    paste0(
-        "ffmpeg -framerate ", scenario$fps, " -i ", frame_dir, "/frame_%05d.png -c:v libx264 -pix_fmt yuv420p ", scenario$dir, "/", scenario$dir, ".mp4"
-    )
+  paste0(
+    "ffmpeg -framerate ", scenario$fps, " -i ", frame_dir, "/frame_%05d.png -c:v libx264 -pix_fmt yuv420p ", path_save
+  )
 )
-
-# make movie without intro
-# start_number <- 160
-# system(
-#     paste0(
-#         "ffmpeg -framerate ", scenario$fps, " -start_number ", start_number, " -i ", frame_dir, "/frame_%05d.png -c:v libx264 -pix_fmt yuv420p ", scenario$dir, "/", scenario$dir, "_noIntro.mp4"
-#     )
-# )
