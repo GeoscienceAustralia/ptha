@@ -108,7 +108,7 @@ This includes a special treatment of areas where the initial sea level was set l
 # How to make the elevation contours
 The script [make_elevation_contours.R](make_elevation_contours.R) can make elevation contours from our inundation model, for domains inside each ATWS zone. Run with (e.g.):
 ```r
-Rscript make_elevation_contours.R "Geraldton Coast"
+Rscript make_elevation_contours.R "Gascoyne Coast"
 Rscript make_elevation_contours.R "Ningaloo Coast"
 Rscript make_elevation_contours.R "Pilbara Coast West"
 ```
