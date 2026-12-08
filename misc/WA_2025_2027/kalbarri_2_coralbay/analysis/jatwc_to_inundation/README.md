@@ -132,9 +132,9 @@ Beware that the rasters produced with this script apply only to the given coasta
 
 It is interesting to see the smallest JATWC-H statistic that causes flooding in each cell. We can make a set of rasters for each coastal zone as:
 ```r
+Rscript map_min_jatwc_h_causing_flooding.R "Geraldton Coast"
 Rscript map_min_jatwc_h_causing_flooding.R "Gascoyne Coast"
 Rscript map_min_jatwc_h_causing_flooding.R "Ningaloo Coast"
-Rscript map_min_jatwc_h_causing_flooding.R "Pilbara Coast West"
 ```
 
 # Notes on the code
