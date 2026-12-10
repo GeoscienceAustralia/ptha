@@ -24,12 +24,12 @@ make_source_data_legend<-function(elevation_source_dir){
     stopifnot(nrow(esfil) == 62)
     esfil$quality[1] = 'patched_manually'
     esfil$color[1] = colorRampPalette(c('purple', 'purple'))(n=1)
-    esfil$quality[2:30] = 'good'
-    esfil$color[2:30] = colorRampPalette(c('lightblue', 'blue'))(n=(30-2+1))
-    esfil$quality[31:35] = 'regional'
-    esfil$color[31:35] = colorRampPalette(c('green1', 'green4'))(n=(35-31+1))
-    esfil$quality[36:44] = 'global'
-    esfil$color[36:44] = colorRampPalette(c('brown2', 'brown4'))(n=(44-36+1))
+    esfil$quality[2:41] = 'good'
+    esfil$color[2:41] = colorRampPalette(c('lightblue', 'blue'))(n=(41-2+1))
+    esfil$quality[42:48] = 'regional'
+    esfil$color[42:48] = colorRampPalette(c('green1', 'green4'))(n=(48-42+1))
+    esfil$quality[49:62] = 'global'
+    esfil$color[49:62] = colorRampPalette(c('brown2', 'brown4'))(n=(62-49+1))
 
     write.csv(esfil, file=paste0(elevation_source_dir, '/elevation_data_source_info.csv'), row.names=FALSE)
 
