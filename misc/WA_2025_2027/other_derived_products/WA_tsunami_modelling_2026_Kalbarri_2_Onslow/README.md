@@ -34,12 +34,13 @@ in unison.
 * `inundation_rate_logic_tree_mean` contains the modelled rate of inundation (events / year) at the logic-tree-mean.
 * `inundation_rate_84pc` contains the modelled rate of inundation (events / year) at the 84th percentile epistemic uncertainty. For computational efficiency this is not provided on the global domains.
 * `inundation_rate_16pc` contains the modelled rate of inundation (events / year) at the 16th percentile epistemic uncertainty. For computational efficiency this is not provided on the global domains.
-* `jatwc_inundation_zones` contains the modelled no threat, marine warning and land warning zones for ATWS zones resolved by the model. It also contains rasters depicting the marine warning maximum stage (m AHD, and separately m above the background sealevel), the marine warning maximum speed (m/s), the marine warning maximum flux (m^2/s) and the minimum jatwc-h95 statistic in the coastal zone that causes flooding (m).
+* `jatwc_inundation_zones` contains the modelled no threat, marine warning and land warning zones for ATWS zones resolved by the model. It also contains rasters depicting the marine warning maximum stage (m AHD, and separately m above the background sealevel), the marine warning maximum speed (m/s), the marine warning maximum flux (m^2/s) and the minimum jatwc-h95 statistic in the coastal zone that causes flooding (m), and marine warning maximum flood hazard categories.
 * `max_depth_1in2500_84pc` and `max_depth_1in2500_16pc` contain the maximum depth (m) with exceedance-rate of 1/2500 (events/year) at the 84th and 16th percentile epistemic uncertainty. For computational efficiency results are only provided relatively near to the area of interest.
 * `max_stage_AHD_1in2500_84pc` and `max_stage_AHD_1in2500_16pc` contain the maximum stage (m AHD) with exceedance-rate of 1/2500 (events/year) at the 84th and 16th percentile epistemic uncertainty. For computational efficiency results are only provided relatively near to the area of interest.
 * `max_stage_above_background_sealevel_1in2500_84pc` and `max_stage_above_background_sealevel_1in2500_16pc` contain the maximum stage (m above the background sealevel, which varies spatially to approximate highest astronomical tide) with exceedance-rate of 1/2500 (events/year) at the 84th and 16th percentile epistemic uncertainty. For computational efficiency results are only provided relatively near to the area of interest.
 * `max_speed_1in2500_84pc` and `max_speed_1in2500_16pc` contains the maximum speed (m/s) with exceedance-rate of 1/2500 (events/year) at the 84th and 16th percentile epistemic uncertainty. For computational efficiency results are only provided relatively near to the area of interest.
 * `max_flux_1in2500_84pc` and `max_flux_1in2500_16pc` contains the maximum flux (m^2/s) with exceedance-rate of 1/2500 (events/year) at the 84th and 16th percentile epistemic uncertainty. For computational efficiency results are only provided relatively near to the area of interest.
+* `flood_hazard_categories_1in2500_84pc` and `flood_hazard_categories_1in2500_16pc` contain flood hazard categories with an exceedance-rate of 1/2500 (events/year) at the 84th and 16th percentile epistemic uncertainties. Results are truncated to sites where elevation > 0m AHD, because the categories are not designed to be applied to sites that are usually inundated.
 
 Separately we provide a folder `./ATWS_ZONES` which shows the tsunami warning zones used by JATWC.
 
@@ -48,3 +49,5 @@ Separately we provide a folder `./ATWS_ZONES` which shows the tsunami warning zo
 Code used for this project is in Geoscience Australia's ptha repository: `https://github.com/GeoscienceAustralia/ptha/tree/master/misc/WA_2025_2027`
 * For the first half model, covering Kalbarri to Coral Bay, see the subfolder `kalbarri_2_coralbay`
 * For the second half model, covering Coral Bay to Onslow (as well as Carnarvon with some updated elevation), see the subfolder `coralbay_2_onslow`
+
+The flood hazard categories are described in AIDR (2017), https://knowledge.aidr.org.au/media/3518/adr-guideline-7-3.pdf
