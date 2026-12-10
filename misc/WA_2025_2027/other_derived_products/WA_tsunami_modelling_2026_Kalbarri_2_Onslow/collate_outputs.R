@@ -87,6 +87,7 @@ model_outputs = list(
         max_flux_1in2500_84pc =  '../../kalbarri_2_coralbay/analysis/probabilistic_inundation/kalbarri2coralbay_max_flux_1in2500_84pc/',
         max_flux_1in2500_16pc =  '../../kalbarri_2_coralbay/analysis/probabilistic_inundation/kalbarri2coralbay_max_flux_1in2500_16pc/',
         flood_hazard_categories_1in2500_84pc = '../../kalbarri_2_coralbay/analysis/flood_hazard_categories/kalbarri2coralbay_flood_hazard_categories_1in2500_84pc/',
+        flood_hazard_categories_1in2500_16pc = '../../kalbarri_2_coralbay/analysis/flood_hazard_categories/kalbarri2coralbay_flood_hazard_categories_1in2500_16pc/',
         inundation_rate_logic_tree_mean = '../../kalbarri_2_coralbay/analysis/probabilistic_inundation/ptha18-kalbarri2coralbay-hazard/highres_depth_with_variance/ptha18-kalbarri2coralbay-hazard-depth-LogicTreeMean-sum_of_source_zones/',
         inundation_rate_84pc = '../../kalbarri_2_coralbay/analysis/probabilistic_inundation/ptha18-kalbarri2coralbay-hazard/highres_depth_epistemic_uncertainty/84pc/ptha18-kalbarri2coralbay-hazard-depth_exrate_0.001_0.84_sum_of_source_zones/',
         inundation_rate_16pc = '../../kalbarri_2_coralbay/analysis/probabilistic_inundation/ptha18-kalbarri2coralbay-hazard/highres_depth_epistemic_uncertainty/16pc/ptha18-kalbarri2coralbay-hazard-depth_exrate_0.001_0.16_sum_of_source_zones/'
@@ -166,6 +167,7 @@ model_outputs = list(
         max_flux_1in2500_84pc =  '../../coralbay_2_onslow/analysis/probabilistic_inundation/coralbay2onslow_max_flux_1in2500_84pc/',
         max_flux_1in2500_16pc =  '../../coralbay_2_onslow/analysis/probabilistic_inundation/coralbay2onslow_max_flux_1in2500_16pc/',
         flood_hazard_categories_1in2500_84pc = '../../coralbay_2_onslow/analysis/flood_hazard_categories/coralbay2onslow_flood_hazard_categories_1in2500_84pc/',
+        flood_hazard_categories_1in2500_16pc = '../../coralbay_2_onslow/analysis/flood_hazard_categories/coralbay2onslow_flood_hazard_categories_1in2500_16pc/',
         inundation_rate_logic_tree_mean = '../../coralbay_2_onslow/analysis/probabilistic_inundation/ptha18-coralbay2onslow-hazard/highres_depth_with_variance/ptha18-coralbay2onslow-hazard-depth-LogicTreeMean-sum_of_source_zones/',
         inundation_rate_84pc = '../../coralbay_2_onslow/analysis/probabilistic_inundation/ptha18-coralbay2onslow-hazard/highres_depth_epistemic_uncertainty/84pc/ptha18-coralbay2onslow-hazard-depth_exrate_0.001_0.84_sum_of_source_zones/',
         inundation_rate_16pc = '../../coralbay_2_onslow/analysis/probabilistic_inundation/ptha18-coralbay2onslow-hazard/highres_depth_epistemic_uncertainty/16pc/ptha18-coralbay2onslow-hazard-depth_exrate_0.001_0.16_sum_of_source_zones/'
@@ -356,6 +358,9 @@ process_single_model<-function(model_files, model_output_dir, model_name){
     copy_tifs_and_make_vrt(model_files$flood_hazard_categories_1in2500_84pc,
         output_folder = paste0(model_output_dir, '/flood_hazard_categories_1in2500_84pc'),
         output_vrt_basename = paste0('all_flood_hazard_categories_1in2500_84pc_', model_name, '.vrt'))
+    copy_tifs_and_make_vrt(model_files$flood_hazard_categories_1in2500_16pc,
+        output_folder = paste0(model_output_dir, '/flood_hazard_categories_1in2500_16pc'),
+        output_vrt_basename = paste0('all_flood_hazard_categories_1in2500_16pc_', model_name, '.vrt'))
 
 
     # rate of inundation (logic tree mean)
