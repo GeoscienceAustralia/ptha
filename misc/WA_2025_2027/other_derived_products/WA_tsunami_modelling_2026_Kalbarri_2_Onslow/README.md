@@ -1,14 +1,26 @@
 # Outputs from Geraldton to Onslow, WA tsunami inundation modelling project, 2025-2028
 
 This folder contains outputs for Phase 4 of the WA tsunami inundation modelling
-project. Results cover the region from Geraldton to Onslow inclusive (although
-results at Geraldton are mainly provided for comparison with Phase 1-3), but are split into 2 models
+project. Results cover the region from Geraldton to Onslow (including Barrow
+Island), although results at Geraldton are mainly provided for comparison with
+Phase 1-3. 
+
+The results were derived using 2 models to manage the computational effort.
 1. Kalbarri to Coral Bay (including Geraldton)
-2. Coral Bay to Onslow (also including updates at Carnarvon).
+  * Use this everywhere from Geraldton to Coral Bay, EXCEPT Carnarvon
+2. Coral Bay to Onslow (including updates at Carnarvon).
+  * Use this everywhere from Coral Bay to Onslow, AND at Carnarvon.
+  * At Carnarvon we deliberately opened up an estuary (for conservatism), and applied a vertical offset to improve some onshore LiDAR, so model 2 is preferred here.
 
 Care must be taken to use the right model, depending on the site of interest.
-For instance, at Exmouth the Coral Bay to Onslow model has high resolution, but
-the other model is very coarse.
+For example, at Exmouth, model 2 has high resolution whereas model 1 is very
+coarse. Conversely, at Kalbarri, model 1 has high resolution whereas model 2 is
+very coarse.
+
+At Coral Bay models 1 and 2 are similar, with small changes due to an offset to
+the onshore LiDAR (in model 2) and differences in the structure of each model.
+Here it would be reasonable to prefer model 2, or, to use both and take the
+more conservative variant.
 
 ## Structure of the model output folders
 
