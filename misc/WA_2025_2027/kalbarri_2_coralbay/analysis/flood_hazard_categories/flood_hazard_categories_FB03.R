@@ -1,10 +1,19 @@
 #
-# Compute flood hazard categories from Flood risk management guideline FB03
+# Compute flood hazard categories from 
+# - AIDR (2017), Flood Hazard Guideline 7-3, Supporting document for the
+# implementation of Australian Disaster Resilience Handbook 7 Managing the
+# Floodplain: A Guide to Best Practice in Flood Risk Management in Australia,
+# Australian Disaster Resilience Handbook Collection Australian Institute for
+# Disaster Resilience, Australian Institute for Disaster Resilience, 2017,
+# https://knowledge.aidr.org.au/media/3518/adr-guideline-7-3.pdf
+#
+# They are also used in the NSW DPI Flood risk management guideline FB03,
+# https://www.environment.nsw.gov.au/publications/flood-hazard
 #
 
 library(terra)
 
-#' Hazard categories as per Figure 1 of Flood risk management guideline FB03
+#' Hazard categories as per AIDR Flood Hazard Guideline 7-3
 #'
 #' All inputs are terra:rast objects.
 #'
@@ -80,8 +89,8 @@ test_compute_flood_hazard_categories_with_plot<-function(){
     # Flux
     vdrast = depthrast * speedrast
 
-    # This should lead to a raster matching the Figure 1 of "Flood risk
-    # management guideline FB03"
+    # This should lead to a raster matching the Figure 6 of AIDR (2017) Flood
+    # Hazard Guideline 7-3, https://knowledge.aidr.org.au/media/3518/adr-guideline-7-3.pdf
     hc = compute_flood_hazard_categories(vdrast, depthrast, speedrast)    
 
     # Make a plot
@@ -98,14 +107,17 @@ test_compute_flood_hazard_categories_with_plot<-function(){
     text_vals = paste0('H', seq(1, 6))
     text(text_xs, text_ys, text_vals, cex=1.5)
 
+    abline(v=seq(1, 10), col='grey', lty='dotted')
+    abline(h=seq(0.5, 10, by=0.5), col='grey', lty='dotted')
+
     legend('topright', fill=rev(cols), legend=c(
         'H6: unsafe for vehicles and people. \n All building types considered vulnerable to failure',
-        'H5: unsafe for vehicles and people. Buildings require \n special engineering design and construction',
+        'H5: unsafe for vehicles and people. All buildings vulnerable \n to structural damage, less robust buildings vulnerable to failure',
         'H4: unsafe for vehicles and people',
         'H3: unsafe for vehicles, children and the elderly',
         'H2: unsafe for small vehicles',
         'H1: generally safe for people, vehicles and buildings'),
-        title = 'NSW Flood risk management guideline FB03, 2023',
+        title = 'AIDR (2017) Flood Hazard Guideline 7-3',
         title.cex=1.4, title.font=4,
         y.intersp = c(1.5,2,1,1,1,1),
         bty='n', cex=1.3, text.font=3)
