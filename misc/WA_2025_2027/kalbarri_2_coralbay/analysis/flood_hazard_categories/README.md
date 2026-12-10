@@ -17,6 +17,9 @@ marine warning maximum depth, which requires running a separate script).
 # Compute flood hazard categories for 1/2500 84%
 Rscript compute_flood_hazard_categories.R "1in2500_84pc"
 
+# Compute flood hazard categories for 1/2500 16%
+Rscript compute_flood_hazard_categories.R "1in2500_16pc"
+
 # You can also compute flood hazard categories for marine warnings. Ensure
 # calculations in `../jatwc_to_inundation/` are complete, INCLUDING the
 # calculation of marine warning max depths.
