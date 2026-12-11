@@ -11,16 +11,17 @@ The results were derived using 2 models to manage the computational effort.
 2. Coral Bay to Onslow (including updates at Carnarvon).
   * Use this everywhere from Coral Bay to Onslow, AND at Carnarvon.
   * At Carnarvon we deliberately opened up an estuary (for conservatism), and applied a vertical offset to improve some onshore LiDAR, so model 2 is preferred here.
+  * An offset was also applied to improve some onshore LiDAR at Coral Bay
 
 Care must be taken to use the right model, depending on the site of interest.
 For example, at Exmouth, model 2 has high resolution whereas model 1 is very
 coarse. Conversely, at Kalbarri, model 1 has high resolution whereas model 2 is
 very coarse.
 
-At Coral Bay models 1 and 2 are similar, with small changes due to an offset to
-the onshore LiDAR (in model 2) and differences in the structure of each model.
-Here it would be reasonable to prefer model 2, or, to use both and take the
-more conservative variant.
+At Coral Bay models 1 and 2 are similar, with small changes due to the
+deliberate offset to the onshore LiDAR (in model 2) and differences in the
+structure of each model. It would be reasonable to prefer model 2, or, to use
+both and take the more conservative variant.
 
 ## Structure of the model output folders
 
