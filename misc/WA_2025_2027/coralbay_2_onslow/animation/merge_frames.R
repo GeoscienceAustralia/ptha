@@ -4,8 +4,10 @@ library(tibble)
 
 
 # load camera shots data frame
-# source("input/java_2006.in.R")
-source("input/sumatra_2005.in.R")
+source("input/java_2006.in.R")
+# source("input/sumatra_2005.in.R")
+# source("input/sumatra_2004.in.R")
+# source("input/sunda_107974_Mw_94.in.R")
 flow_variable <- "speed"
 
 frame_dir <- file.path(scenario$dir, flow_variable, "frames")
@@ -43,10 +45,15 @@ for (scene_idx in seq_len(nrow(shots))) {
 
   i <- i + length(src)
 }
-# merge shots into movie
+
 path_save <- file.path(scenario$dir, flow_variable, paste0(scenario$dir, ".mp4"))
-system(
-  paste0(
-    "ffmpeg -framerate ", scenario$fps, " -i ", frame_dir, "/frame_%05d.png -c:v libx264 -pix_fmt yuv420p ", path_save
+path_save <- if (flow_variable == "speed") sub(".mp4", "_speed.mp4", path_save) else path_save
+
+# merge shots into movie with ffmpeg
+cmd <- paste0(
+    "ffmpeg -framerate ", scenario$fps, " -i ", frame_dir, "/frame_%05d.png -preset slow -c:v libx264 -pix_fmt yuv420p ", path_save
   )
-)
+print(cmd)
+system(cmd)
+
+unlink(frame_dir)

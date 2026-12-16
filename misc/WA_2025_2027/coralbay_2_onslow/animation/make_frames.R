@@ -26,28 +26,31 @@ print(scene$title)
 # Usually keep image scale at 1.
 image_scale <- 1
 # But if a scene renders lines between multi-domains, enlarge the stage png
-if (scene$dir == "indonesia") image_scale <- 2
-if (scene$dir == "indian_ocean") image_scale <- 2
+if (scene$dir %in% c("indian_ocean", "indonesia")) image_scale <- 2
+
+cols <- if(flow_variable == "stage") ga_ocean_cols(1024, alpha = 1.0) else viridis_speed_cols(1024, alpha = 1.0)
+legend_label <- if (flow_variable == "stage") "water level (m)" else "speed (m/s)"
+zlim <- if (flow_variable == "stage") scenario$zlim_stage else scenario$zlim_speed
 
 plot_config <- list(
-  cols = ga_ocean_cols(n = 1024, alpha = 1.0),
-  flow_variable = "stage",
-  z_label = "water level (m)",
-  # cols = viridis_speed_cols(n = 1024, alpha = 1.0),
-  # flow_variable = "speed",
-  # z_label = "speed (m/s)",
-  zlim = scenario$zlim,
+  cols = cols,
+  flow_variable = flow_variable,
+  legend_label = legend_label,
+  zlim = zlim,
   width = 1300 * image_scale,
   height = 950 * image_scale,
+  res = 72 * image_scale,
   add_scale_bar = FALSE,
   add_legend = TRUE,
-  cex.axis = 2 * image_scale,
+  cex.axis = 2,
   legend.axis = 2,
+  legend.cex = 3,
   legend_line = 6,
   par = list(
-    cex.axis = 2 * image_scale,
-    cex.lab = 2 * image_scale,
-    mgp = c(3, 3, 0),
+    cex.axis = 2,
+    cex.lab = 2,
+    mgp = c(3, 1, 0),
+    mar = c(5, 5, 2, 5),
     oma = c(0, 2, 0, 4)
   )
 )
@@ -112,6 +115,7 @@ image_result <- mclapply(
   site_grids = site_grids,
   mc.cores = detectCores(logical = TRUE)
 )
+
 
 #  add header and side panel
 print("Merging header, side panels and image")
