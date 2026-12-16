@@ -9,7 +9,7 @@ scenario <- list(
   intro_title = "2005 Sumatra Tsunami",
   title = "2005 Sumatra Tsunami",
   dir = "sumatra_2005",
-  info_text = "On March 28, 2005, 3 months after the 2004 Indian Ocean Earthquake, a magnitude 8.6 earthquake offshore of Sumatra produced a tsunami.\n\nGeoscience Australia modelled the tsunami from the earthquake source to the coast of Western Australia.",
+  info_text = "On March 28, 2005, 3 months after the 2004 Indian Ocean Earthquake, a magnitude 8.6 earthquake offshore from   northern Sumatra produced a tsunami.\n\nGeoscience Australia modelled the tsunami from the earthquake source to the coast of Western Australia.",
   info_text_2 = "",
   info_text_3 = "",
   fps = 24,
