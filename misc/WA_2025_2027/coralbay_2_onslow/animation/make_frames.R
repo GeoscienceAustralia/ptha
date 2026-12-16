@@ -8,20 +8,22 @@ source("R/combine_frame.R")
 source("R/make_ic.R")
 source("input/custom_colours.R")
 
-# input scenario data frame called scenario
-# source("input/sumatra_2004.in.R")
-# source("input/sumatra_2005.in.R")
-source("input/java_2006.in.R")
-
 # Data frame of scenes to zoom into
 source("input/scenes.in.R")
 
 # e.g. scene_dir <- "sw_pacific_full"
 args <- commandArgs(trailingOnly = TRUE)
-stopifnot(length(args) == 1)
+print(args)
+stopifnot(length(args) == 3)
 scene_dir <- args[1]
 scene <- filter(scenes, dir == scene_dir)
+scenario_config_file <- args[2]
+source(scenario_config_file)
+flow_variable <- args[3]
+
 print(scene$title)
+print(scenario_config_file)
+print(flow_variable)
 
 # Usually keep image scale at 1.
 image_scale <- 1
