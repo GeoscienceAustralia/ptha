@@ -56,7 +56,7 @@ source("/g/data/w85/tsunami/CODE/gadi/ptha_mm/propagation/SWALS/plot.R")
 make_image_2d <- function(t, dir_save, backdrop, multidomain_dir, ll, ur, plot_config, cities = NA, site_grids = NA) {
   filename <- file.path(dir_save, sprintf("stage%03d.png", t))
   print(paste0("Working on ", filename))
-  png(filename = filename, width = plot_config$width, height = plot_config$height)
+  png(filename = filename, width = plot_config$width, height = plot_config$height, res = plot_config$res)
 
   xlim <- c(ll[1], ur[1])
   ylim <- c(ll[2], ur[2])
@@ -86,13 +86,13 @@ make_image_2d <- function(t, dir_save, backdrop, multidomain_dir, ll, ur, plot_c
     col = plot_config$cols,
     nlevel = length(plot_config$cols) + 1,
     legend.args = list(
-      cex = plot_config$cex.axis,
+      cex = plot_config$legend.cex,
       text = plot_config$legend_label,
       side = 4,
       line = plot_config$legend_line
     ),
-    xlab = "",
-    ylab = "",
+    xlab = "Longitude",
+    ylab = "Latitude",
     xaxs = "i",
     yaxs = "i",
     legend.only = FALSE,

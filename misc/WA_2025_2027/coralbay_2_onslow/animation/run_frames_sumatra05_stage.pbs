@@ -1,0 +1,25 @@
+#!/bin/bash
+#PBS -P w85
+#PBS -q normal
+#PBS -l walltime=06:00:00
+#PBS -l mem=190GB
+#PBS -l ncpus=96
+#PBS -l wd
+#PBS -l storage=scratch/w85+gdata/w85
+
+
+source ../modules_R_431.sh
+
+# Ensure you've downloaded the open street map data first
+# no internet on NCI compute nodes
+
+scenario_config_file=input/sumatra_2005.in.R
+flow_variable=stage
+
+# Run make frames for each scene you need
+Rscript make_frames.R midwest_gascoyne $scenario_config_file $flow_variable;
+Rscript make_frames.R nw_australia $scenario_config_file $flow_variable;
+Rscript make_frames.R cape_range $scenario_config_file $flow_variable;
+Rscript make_frames.R onslow $scenario_config_file $flow_variable;
+Rscript make_frames.R coral_bay $scenario_config_file $flow_variable;
+Rscript make_frames.R indian_ocean $scenario_config_file $flow_variable;

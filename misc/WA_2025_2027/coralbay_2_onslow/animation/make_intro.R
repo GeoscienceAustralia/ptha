@@ -46,6 +46,36 @@ intro1 <- image_blank(1280, 700-200-20, "white") %>%
 bottom_space <- image_blank(1280, 20, "white")
 intro1 <- image_append(c(intro1, logo, bottom_space), stack = TRUE)
 
+# second slide
+wrapped_text <- paste(strwrap(scenario$info_text_2, width = 48), collapse = "\n")
+intro2 <- image_blank(1280, 500, "white") %>%
+  image_annotate(
+    scenario$title,
+    font = "C059",
+    size = 64,
+    color = "#00718B",
+    gravity = "north"
+  ) %>%
+  image_annotate(
+    wrapped_text,
+    font = "C059",
+    size = 42,
+    color = "black",
+    gravity = "west",
+    location = "+200+0"
+  )
+wrapped_footnote_text <- paste(strwrap(scenario$footnote_2, width = 120), collapse = "\n")
+footnote <- image_blank(1280, 180, "white") %>%
+  image_annotate(
+    wrapped_footnote_text,
+    font = "C059",
+    size = 20,
+    color = "black",
+    gravity = "west",
+    location = "+100+0"
+  )
+intro2 <- image_append(c(intro2, footnote), stack = TRUE)
+
 dir.create(intro_dir, showWarnings = FALSE)
 
 intro_id <- seq_len(n_slides[1])
@@ -53,3 +83,9 @@ map(intro_id, ~ {
   filename <- file.path(intro_dir, sprintf("intro_%03d.png", .x))
   image_write(intro1, path = filename)
 })
+
+# intro_id <- seq_len(n_slides[2])
+# map(intro_id, ~ {
+#   filename <- file.path(intro_dir, sprintf("intro_%03d.png", .x + n_slides[1]))
+#   image_write(intro2, path = filename)
+# })
